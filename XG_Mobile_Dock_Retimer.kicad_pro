@@ -333,7 +333,7 @@
         "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.2,
-        "min_hole_to_hole": 0.2,
+        "min_hole_to_hole": 0.4,
         "min_microvia_diameter": 0.0,
         "min_microvia_drill": 0.0,
         "min_resolved_spokes": 2,
@@ -1228,7 +1228,7 @@
         "uuid": "f97e6956-ab08-42cb-8fed-03fa58e87f0e"
       }
     ],
-    "used_designators": "",
+    "used_designators": "C217-218",
     "variants": []
   },
   "sheets": [
