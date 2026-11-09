@@ -40,6 +40,12 @@ extern I2C_HandleTypeDef hi2c2;
 #define BIAS_CURRENT_1 0b00010000
 #define BIAS_CURRENT_0 0b00001000
 #define BIAS_WRITE_MASK 0b11000111
+// BIAS_CTRL eye-scan bits (TI SigCon Architect DS320PR8xx register map): [6] eyescan_enable, [1] eyescan_hit_count_en,
+// [0] eyescan_fsm_en.
+#define EYESCAN_ENABLE        0x40
+#define EYESCAN_HIT_COUNT_EN  0x02
+#define EYESCAN_FSM_EN        0x01
+#define EYESCAN_CTRL_BITS     (EYESCAN_ENABLE | EYESCAN_HIT_COUNT_EN | EYESCAN_FSM_EN)
 // Bias-current field value for reg 0x06[5:3] (the ramp shifts it << 3). 1 = 001b
 // (datasheet "best performance") .. 7 = 111b (max drive).
 #define BIAS_LEVEL_0 0
@@ -191,116 +197,381 @@ typedef struct {
 // (rank * RAMP_STAGGER_MS): start order 0,1,2,3,4,5,7,6 so channel 6 ramps LAST.
 static ramp_channel_t ramp_channels[] = {
     { GPU_CPU_0_3_ADDR_I2C, CHANNEL_0_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ0_STAGE1,  .eq_stage2 = EQ0_STAGE2,  .eq_profile = EQ19_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_7 },
+      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 0 * RAMP_STAGGER_MS },
     { GPU_CPU_0_3_ADDR_I2C, CHANNEL_1_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ0_STAGE1,  .eq_stage2 = EQ0_STAGE2,  .eq_profile = EQ19_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_7 },
+      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },  // run -4 dB: pcilmr EW 27% UI at -6 dB (2026-11-03)
       RAMP_STEP_MS, 1 * RAMP_STAGGER_MS },
     { GPU_CPU_0_3_ADDR_I2C, CHANNEL_2_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ0_STAGE1,  .eq_stage2 = EQ0_STAGE2,  .eq_profile = EQ19_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_7 },
+      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },  // run -4 dB: pcilmr EW 27% UI at -6 dB (2026-11-03)
       RAMP_STEP_MS, 2 * RAMP_STAGGER_MS },
     { GPU_CPU_0_3_ADDR_I2C, CHANNEL_3_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ0_STAGE1,  .eq_stage2 = EQ0_STAGE2,  .eq_profile = EQ19_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_7 },
+      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 3 * RAMP_STAGGER_MS },
-    { GPU_CPU_4_7_ADDR_I2C, CHANNEL_4_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ0_STAGE1,  .eq_stage2 = EQ0_STAGE2,  .eq_profile = EQ19_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_7 },
+    { GPU_CPU_4_7_ADDR_I2C, CHANNEL_4_REGISTER, CHANNEL_DISABLED,
+      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 4 * RAMP_STAGGER_MS },
-    { GPU_CPU_4_7_ADDR_I2C, CHANNEL_5_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ0_STAGE1,  .eq_stage2 = EQ0_STAGE2,  .eq_profile = EQ19_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_7 },
+    { GPU_CPU_4_7_ADDR_I2C, CHANNEL_5_REGISTER, CHANNEL_DISABLED,
+      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 5 * RAMP_STAGGER_MS },
-    { GPU_CPU_4_7_ADDR_I2C, CHANNEL_6_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ12_STAGE1, .eq_stage2 = EQ12_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_0 },
-      { .eq_stage1 = EQ0_STAGE1, .eq_stage2 = EQ0_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_0 },
-      RAMP_STEP_MS, 7 * RAMP_STAGGER_MS },
-    { GPU_CPU_4_7_ADDR_I2C, CHANNEL_7_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ0_STAGE1,  .eq_stage2 = EQ0_STAGE2,  .eq_profile = EQ19_PROFILE,  .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_7 },
+    { GPU_CPU_4_7_ADDR_I2C, CHANNEL_6_REGISTER, CHANNEL_DISABLED,
+      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      RAMP_STEP_MS, 7 * EQ2_STAGE1 },
+    { GPU_CPU_4_7_ADDR_I2C, CHANNEL_7_REGISTER, CHANNEL_DISABLED,
+      { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 6 * RAMP_STAGGER_MS },
     { CPU_GPU_0_3_ADDR_I2C, CHANNEL_0_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 0 * RAMP_STAGGER_MS },
     { CPU_GPU_0_3_ADDR_I2C, CHANNEL_1_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 1 * RAMP_STAGGER_MS },
     { CPU_GPU_0_3_ADDR_I2C, CHANNEL_2_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 2 * RAMP_STAGGER_MS },
     { CPU_GPU_0_3_ADDR_I2C, CHANNEL_3_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 3 * RAMP_STAGGER_MS },
-    { CPU_GPU_4_7_ADDR_I2C, CHANNEL_4_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
+    { CPU_GPU_4_7_ADDR_I2C, CHANNEL_4_REGISTER, CHANNEL_DISABLED,
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ8_STAGE2, .eq_profile = EQ8_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ8_STAGE2, .eq_profile = EQ8_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 4 * RAMP_STAGGER_MS },
-    { CPU_GPU_4_7_ADDR_I2C, CHANNEL_5_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
+    { CPU_GPU_4_7_ADDR_I2C, CHANNEL_5_REGISTER, CHANNEL_DISABLED,
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ8_STAGE2, .eq_profile = EQ8_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ8_STAGE2, .eq_profile = EQ8_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 5 * RAMP_STAGGER_MS },
-    { CPU_GPU_4_7_ADDR_I2C, CHANNEL_6_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
+    { CPU_GPU_4_7_ADDR_I2C, CHANNEL_6_REGISTER, CHANNEL_DISABLED,
+      { .eq_stage1 = EQ16_STAGE1, .eq_stage2 = EQ8_STAGE2, .eq_profile = EQ8_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ16_STAGE1, .eq_stage2 = EQ8_STAGE2, .eq_profile = EQ8_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 7 * RAMP_STAGGER_MS },
-    { CPU_GPU_4_7_ADDR_I2C, CHANNEL_7_REGISTER, CHANNEL_ENABLED,
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
-      { .eq_stage1 = EQ7_STAGE1, .eq_stage2 = EQ7_STAGE2, .eq_profile = EQ7_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_5, .bias = BIAS_LEVEL_1 },
+    { CPU_GPU_4_7_ADDR_I2C, CHANNEL_7_REGISTER, CHANNEL_DISABLED,
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ8_STAGE2, .eq_profile = EQ8_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
+      { .eq_stage1 = EQ14_STAGE1, .eq_stage2 = EQ8_STAGE2, .eq_profile = EQ8_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_7, .bias = BIAS_LEVEL_1 },
       RAMP_STEP_MS, 6 * RAMP_STAGGER_MS },
 };
 #define NUM_RAMP_CHANNELS (sizeof(ramp_channels) / sizeof(ramp_channels[0]))
 
+// ============================================================================
+// Detailed logging (private build)
+//  - I2C ERR: every failed redriver read/write, with bank, register, HAL code and the bank's running count.
+//  - BOOT / RAMP / RUN: every operating point written per lane (boot config, each ramp step, the final running
+//    snap) with the register values and the write result.
+//  - REG: after the boot config and after the ramp, every lane's registers 00-06 and every bank's shared
+//    registers are read back; lane lines say whether 0x01, 0x03 and the bias field hold what was written.
+//  - LINK: each lane's RX-detect status (reg 00 [7:6], P/N) polled every LINKSTATE_POLL_MS while out of reset;
+//    a baseline first, then every change with the time since the boot config.
+//  - SUMMARY: once per session (at the reset or at a new boot config): duration, ramp, eye cycles, register
+//    mismatches, I2C errors per bank, and per lane eye min / mean of cycle averages / max and link changes.
+// The summary is built from stored data only: no I2C at reset, when the redrivers are already powered down.
+// ============================================================================
+#define LINKSTATE_POLL_MS 1000U
+#define RX_DET_STATUS_OFFSET 0x00
+
+typedef struct {
+    uint32_t min_uv, max_uv, sum_avg_uv;   // eye: min / max over the session, sum of per-cycle averages
+    uint16_t cycles, timeouts, link_changes;
+    uint8_t  rxdet;                         // last RX-detect P/N (bits 1:0); 0xFF = not read yet
+} dlog_lane_t;
+
+static struct {
+    uint8_t  active, ramp_done, link_baseline;
+    uint16_t session, eye_cycles, reg_mismatches;
+    uint32_t start, ramp_done_ms, link_next;
+    uint16_t i2c_errors[4];                 // per bank since MCU start
+    uint16_t i2c_at_start[4];
+    dlog_lane_t lane[NUM_RAMP_CHANNELS];
+} dlog;
+
+static const uint16_t dlog_banks[4] = { CPU_GPU_0_3_ADDR_I2C, CPU_GPU_4_7_ADDR_I2C, GPU_CPU_0_3_ADDR_I2C, GPU_CPU_4_7_ADDR_I2C };
+
+static int dlog_bank(uint16_t addr) {
+    for (int b = 0; b < 4; b++) {
+        if (dlog_banks[b] == addr) {
+            return b;
+        }
+    }
+    return -1;
+}
+
+static int dlog_cpu_to_gpu(uint16_t addr) {
+    return addr == CPU_GPU_0_3_ADDR_I2C || addr == CPU_GPU_4_7_ADDR_I2C;
+}
+
+static const char *dlog_dir(uint16_t addr) {
+    return dlog_cpu_to_gpu(addr) ? "CPU->GPU" : "GPU->CPU";
+}
+
+static unsigned dlog_lane_no(const ramp_channel_t *c) {
+    return ((c->addr & 1U) ? 4U : 0U) + c->chan / 0x20U;
+}
+
+// ramp_channels[] index of a direction's lane, -1 if not in the table.
+static int dlog_find(int cpu_to_gpu, unsigned lane) {
+    for (unsigned int i = 0; i < NUM_RAMP_CHANNELS; i++) {
+        if (dlog_cpu_to_gpu(ramp_channels[i].addr) == cpu_to_gpu && dlog_lane_no(&ramp_channels[i]) == lane) {
+            return (int)i;
+        }
+    }
+    return -1;
+}
+
+static void dlog_i2c_fail(uint16_t addr, const char *op, uint16_t reg, HAL_StatusTypeDef s) {
+    int b = dlog_bank(addr);
+    unsigned n = 0;
+    if (b >= 0) {
+        n = ++dlog.i2c_errors[b];
+    }
+    printf("I2C ERR %s bank 0x%02X %s reg 0x%02X HAL=%d (bank errors %u)\n", dlog_dir(addr), (unsigned)addr, op,
+           (unsigned)reg, (int)s, n);
+}
+
+static HAL_StatusTypeDef rd_read(uint16_t addr, uint16_t reg, uint8_t *value) {
+    HAL_StatusTypeDef s = HAL_I2C_Mem_Read(&hi2c2, (addr << 1) | REGISTER_READ_MASK, reg, I2C_MEMADD_SIZE_8BIT, value, 1, 500);
+    if (s != HAL_OK) {
+        dlog_i2c_fail(addr, "read", reg, s);
+    }
+    return s;
+}
+
+static HAL_StatusTypeDef rd_write(uint16_t addr, uint16_t reg, uint8_t value) {
+    HAL_StatusTypeDef s = HAL_I2C_Mem_Write(&hi2c2, addr << 1, reg, I2C_MEMADD_SIZE_8BIT, &value, 1, 500);
+    if (s != HAL_OK) {
+        dlog_i2c_fail(addr, "write", reg, s);
+    }
+    return s;
+}
+
+static void dlog_print_mv(uint32_t uv) {
+    printf("%lu.%lu", (unsigned long)(uv / 1000UL), (unsigned long)((uv % 1000UL) / 100UL));
+}
+
+static void dlog_print_rxdet(uint8_t v) {
+    if (v == 0xFFU) printf("??");
+    else printf("%u%u", (unsigned)((v >> 1) & 1U), (unsigned)(v & 1U));
+}
+
+// Read back every lane (00-06) and bank (E1-E3, F1, F8, F9); compare with the boot or running operating point.
+static void dlog_regdump(const char *when, int run) {
+    static const uint8_t shared_regs[6] = { 0xE1, 0xE2, 0xE3, 0xF1, 0xF8, 0xF9 };
+
+    for (int b = 0; b < 4; b++) {
+        uint8_t v[6] = { 0, 0, 0, 0, 0, 0 };
+        for (int r = 0; r < 6; r++) {
+            (void)rd_read(dlog_banks[b], shared_regs[r], &v[r]);
+        }
+        printf("REG %s bank 0x%02X (%s L%u-L%u): E1=%02X E2=%02X E3=%02X F1=%02X F8=%02X F9=%02X\n", when,
+               (unsigned)dlog_banks[b], dlog_dir(dlog_banks[b]), (dlog_banks[b] & 1U) ? 4U : 0U,
+               (dlog_banks[b] & 1U) ? 7U : 3U, v[0], v[1], v[2], v[3], v[4], v[5]);
+    }
+    for (unsigned int i = 0; i < NUM_RAMP_CHANNELS; i++) {
+        const ramp_channel_t *c = &ramp_channels[i];
+        if (!c->enabled) {
+            continue;
+        }
+        const redriver_setting_t *s = run ? &c->run : &c->boot;
+        uint8_t v[7] = { 0, 0, 0, 0, 0, 0, 0 };
+        int ok = 1;
+        for (int r = 0; r < 7; r++) {
+            if (rd_read(c->addr, c->chan + (uint16_t)r, &v[r]) != HAL_OK) {
+                ok = 0;
+            }
+        }
+        uint8_t e01 = (uint8_t)(s->eq_stage1 | s->eq_stage2), e03 = (uint8_t)(s->eq_profile | s->flat_gain);
+        if (v[1] != e01 || v[3] != e03 || ((v[6] >> 3) & 7U) != s->bias) {
+            ok = 0;
+        }
+        if (!ok) {
+            dlog.reg_mismatches++;
+        }
+        printf("REG %s %s L%u (0x%02X+0x%02X): 00=%02X 01=%02X 02=%02X 03=%02X 04=%02X 05=%02X 06=%02X | "
+               "expect 01=%02X 03=%02X bias %u: %s\n", when, dlog_dir(c->addr), dlog_lane_no(c), (unsigned)c->addr,
+               (unsigned)c->chan, v[0], v[1], v[2], v[3], v[4], v[5], v[6], e01, e03, (unsigned)s->bias,
+               ok ? "OK" : "MISMATCH");
+    }
+}
+
+static void dlog_session_end(const char *reason) {
+    if (!dlog.active) {
+        return;
+    }
+    dlog.active = 0;
+    uint32_t now = HAL_GetTick();
+    unsigned errs[4], total = 0;
+    for (int b = 0; b < 4; b++) {
+        errs[b] = (unsigned)(uint16_t)(dlog.i2c_errors[b] - dlog.i2c_at_start[b]);
+        total += errs[b];
+    }
+    printf("SUMMARY session %u: %lu s since boot config, ", (unsigned)dlog.session,
+           (unsigned long)((uint32_t)(now - dlog.start) / 1000UL));
+    if (dlog.ramp_done) printf("ramp done after %lu ms", (unsigned long)dlog.ramp_done_ms);
+    else printf("ramp not finished");
+    printf(", eye cycles %u, reg mismatches %u, I2C errors %u (0x18 %u, 0x19 %u, 0x22 %u, 0x23 %u), end: %s\n",
+           (unsigned)dlog.eye_cycles, (unsigned)dlog.reg_mismatches, total, errs[0], errs[1], errs[2], errs[3], reason);
+    for (int dir = 1; dir >= 0; dir--) {
+        for (unsigned lane = 0; lane < 8U; lane++) {
+            int i = dlog_find(dir, lane);
+            if (i < 0 || !ramp_channels[i].enabled) {
+                continue;
+            }
+            const dlog_lane_t *l = &dlog.lane[i];
+            printf("SUMMARY %s L%u: ", dir ? "CPU->GPU" : "GPU->CPU", lane);
+            if (l->cycles != 0U) {
+                printf("eye min ");
+                dlog_print_mv(l->min_uv);
+                printf(" avg ");
+                dlog_print_mv(l->sum_avg_uv / l->cycles);
+                printf(" max ");
+                dlog_print_mv(l->max_uv);
+                printf(" mV over %u cycles (timeouts %u), ", (unsigned)l->cycles, (unsigned)l->timeouts);
+            } else {
+                printf("eye -- (no scans), ");
+            }
+            printf("rx-det changes %u, last ", (unsigned)l->link_changes);
+            dlog_print_rxdet(l->rxdet);
+            printf("\n");
+        }
+    }
+}
+
+static void dlog_session_begin(void) {
+    dlog_session_end("new boot");
+    uint32_t now = HAL_GetTick();
+    dlog.active = 1;
+    dlog.session++;
+    dlog.start = now;
+    dlog.ramp_done = 0;
+    dlog.ramp_done_ms = 0;
+    dlog.link_baseline = 0;
+    dlog.link_next = now;
+    dlog.eye_cycles = 0;
+    dlog.reg_mismatches = 0;
+    for (int b = 0; b < 4; b++) {
+        dlog.i2c_at_start[b] = dlog.i2c_errors[b];
+    }
+    for (unsigned int i = 0; i < NUM_RAMP_CHANNELS; i++) {
+        dlog.lane[i].min_uv = 0xFFFFFFFFUL;
+        dlog.lane[i].max_uv = dlog.lane[i].sum_avg_uv = 0;
+        dlog.lane[i].cycles = dlog.lane[i].timeouts = dlog.lane[i].link_changes = 0;
+        dlog.lane[i].rxdet = 0xFFU;
+    }
+}
+
+// Main-loop context while RST is deasserted (also during the ramp). One poll of all lanes per LINKSTATE_POLL_MS.
+void redriver_linkstate_pump(void) {
+    if (!dlog.active) {
+        return;
+    }
+    uint32_t now = HAL_GetTick();
+    if ((int32_t)(now - dlog.link_next) < 0) {
+        return;
+    }
+    dlog.link_next = now + LINKSTATE_POLL_MS;
+    uint8_t cur[NUM_RAMP_CHANNELS];
+    for (unsigned int i = 0; i < NUM_RAMP_CHANNELS; i++) {
+        uint8_t v = 0;
+        cur[i] = 0xFFU;
+        if (ramp_channels[i].enabled &&
+            rd_read(ramp_channels[i].addr, ramp_channels[i].chan + RX_DET_STATUS_OFFSET, &v) == HAL_OK) {
+            cur[i] = (uint8_t)((v >> 6) & 3U);
+        }
+    }
+    if (!dlog.link_baseline) {
+        dlog.link_baseline = 1;
+        printf("LINK baseline (rx-det P/N):");
+        for (int dir = 1; dir >= 0; dir--) {
+            printf("%s %s", dir ? "" : " |", dir ? "CPU->GPU" : "GPU->CPU");
+            for (unsigned lane = 0; lane < 8U; lane++) {
+                int i = dlog_find(dir, lane);
+                printf(" ");
+                if (i < 0) {
+                    printf("--");
+                    continue;
+                }
+                dlog.lane[i].rxdet = cur[i];
+                dlog_print_rxdet(cur[i]);
+            }
+        }
+        printf("\n");
+        return;
+    }
+    for (unsigned int i = 0; i < NUM_RAMP_CHANNELS; i++) {
+        if (cur[i] == 0xFFU || cur[i] == dlog.lane[i].rxdet) {
+            continue;
+        }
+        printf("LINK %s L%u rx-det ", dlog_dir(ramp_channels[i].addr), dlog_lane_no(&ramp_channels[i]));
+        dlog_print_rxdet(dlog.lane[i].rxdet);
+        printf(" -> ");
+        dlog_print_rxdet(cur[i]);
+        printf(" (+%lu ms since boot config)\n", (unsigned long)(uint32_t)(now - dlog.start));
+        dlog.lane[i].rxdet = cur[i];
+        dlog.lane[i].link_changes++;
+    }
+}
+
 static uint8_t register_data;
 static uint32_t status_poll_ticks_delay = 0;
 
-static void initialize_channel_eq(uint16_t redriver_address, uint16_t channel_register_address, uint8_t eq_index) {
+// Per-register trace ("Init channel ..."). Muted while the boot config is written before the GPU leaves reset, so the
+// GPU is not held back by a blocking UART; the per-lane BOOT lines are printed right after the release instead.
+static uint8_t rd_quiet;
+#define RD_TRACE(...) do { if (!rd_quiet) printf(__VA_ARGS__); } while (0)
+
+static HAL_StatusTypeDef initialize_channel_eq(uint16_t redriver_address, uint16_t channel_register_address, uint8_t eq_index) {
     register_data = eq_index;
-    printf("Init channel eq\n");
-    HAL_StatusTypeDef result = HAL_I2C_Mem_Write(&hi2c2, redriver_address << 1, channel_register_address + EQ_CONTROL_REGISTER_OFFSET, I2C_MEMADD_SIZE_8BIT, &register_data, 1, 500);
-    printf("Init channel eq done %d\n", result);
+    RD_TRACE("Init channel eq\n");
+    HAL_StatusTypeDef result = rd_write(redriver_address, channel_register_address + EQ_CONTROL_REGISTER_OFFSET, register_data);
+    RD_TRACE("Init channel eq done %d\n", result);
+    return result;
 }
 
-static void initialize_channel_rx_detect(uint16_t redriver_address, uint16_t channel_register_address, uint8_t rx_detect) {
-    printf("Init channel rx\n");
-    HAL_I2C_Mem_Read(&hi2c2, (redriver_address << 1) | REGISTER_READ_MASK, channel_register_address + RX_DETECT_CONTROL_REGISTER_OFFSET, I2C_MEMADD_SIZE_8BIT, &register_data, 1, 500);
+static HAL_StatusTypeDef initialize_channel_rx_detect(uint16_t redriver_address, uint16_t channel_register_address, uint8_t rx_detect) {
+    RD_TRACE("Init channel rx\n");
+    HAL_StatusTypeDef read = rd_read(redriver_address, channel_register_address + RX_DETECT_CONTROL_REGISTER_OFFSET, &register_data);
     register_data = RX_DETECT_WRITE_MASK & register_data;
     register_data = register_data | rx_detect;
-    HAL_StatusTypeDef result = HAL_I2C_Mem_Write(&hi2c2, redriver_address << 1, channel_register_address + RX_DETECT_CONTROL_REGISTER_OFFSET, I2C_MEMADD_SIZE_8BIT, &register_data, 1, 500);
-    printf("Init channel rx done %d\n", result);
+    HAL_StatusTypeDef result = rd_write(redriver_address, channel_register_address + RX_DETECT_CONTROL_REGISTER_OFFSET, register_data);
+    RD_TRACE("Init channel rx done %d\n", result);
+    return read != HAL_OK ? read : result;
 }
 
-//(I2C_HandleTypeDef *hi2c, uint16_t DevAddress, uint16_t MemAddress,
- //                                     uint16_t MemAddSize, uint8_t *pData, uint16_t Size);
-static void initialize_channel_bias(uint16_t redriver_address, uint16_t channel_register_address, uint8_t bias) {
-    printf("Init channel bias\n");
-    HAL_I2C_Mem_Read(&hi2c2, (redriver_address << 1) | REGISTER_READ_MASK, channel_register_address + BIAS_REGISTER_OFFSET, I2C_MEMADD_SIZE_8BIT, &register_data, 1, 500);
-    register_data = BIAS_WRITE_MASK & register_data;
+static HAL_StatusTypeDef initialize_channel_bias(uint16_t redriver_address, uint16_t channel_register_address, uint8_t bias) {
+    RD_TRACE("Init channel bias\n");
+    HAL_StatusTypeDef read = rd_read(redriver_address, channel_register_address + BIAS_REGISTER_OFFSET, &register_data);
+    // BIAS_CTRL also holds the eye-scan enable/start bits; every operating-point write turns the eye monitor off.
+    register_data = BIAS_WRITE_MASK & (uint8_t)~EYESCAN_CTRL_BITS & register_data;
     register_data = register_data | bias;
-    HAL_StatusTypeDef result = HAL_I2C_Mem_Write(&hi2c2, redriver_address << 1, channel_register_address + BIAS_REGISTER_OFFSET, I2C_MEMADD_SIZE_8BIT, &register_data, 1, 500);
-    printf("Init channel bias done %d\n", result);
+    HAL_StatusTypeDef result = rd_write(redriver_address, channel_register_address + BIAS_REGISTER_OFFSET, register_data);
+    RD_TRACE("Init channel bias done %d\n", result);
+    return read != HAL_OK ? read : result;
 }
 
-static void initialize_channel_eq_profile(uint16_t redriver_address, uint16_t channel_register_address, uint8_t eq_profile) {
+static HAL_StatusTypeDef initialize_channel_eq_profile(uint16_t redriver_address, uint16_t channel_register_address, uint8_t eq_profile) {
     register_data = eq_profile;
-    printf("Init channel eq profile\n");
-    HAL_StatusTypeDef result  = HAL_I2C_Mem_Write(&hi2c2, redriver_address << 1, channel_register_address + EQ_GAIN_FLAT_GAIN_REGISTER_OFFSET, I2C_MEMADD_SIZE_8BIT, &register_data, 1, 500);
-    printf("Init channel eq profile done %d\n", result);
+    RD_TRACE("Init channel eq profile\n");
+    HAL_StatusTypeDef result = rd_write(redriver_address, channel_register_address + EQ_GAIN_FLAT_GAIN_REGISTER_OFFSET, register_data);
+    RD_TRACE("Init channel eq profile done %d\n", result);
+    return result;
 }
 
-static void initialize_channel_pd(uint16_t redriver_address, uint16_t channel_register_address, uint8_t pd) {
+static HAL_StatusTypeDef initialize_channel_pd(uint16_t redriver_address, uint16_t channel_register_address, uint8_t pd) {
     register_data = pd;
-    printf("Init channel power down\n");
-    HAL_StatusTypeDef result  = HAL_I2C_Mem_Write(&hi2c2, redriver_address << 1, channel_register_address + POWER_DOWN_REGISTER_OFFSET, I2C_MEMADD_SIZE_8BIT, &register_data, 1, 500);
-    printf("Init channel power down done %d\n", result);
+    RD_TRACE("Init channel power down\n");
+    HAL_StatusTypeDef result = rd_write(redriver_address, channel_register_address + POWER_DOWN_REGISTER_OFFSET, register_data);
+    RD_TRACE("Init channel power down done %d\n", result);
+    return result;
 }
-
 
 // Per-channel boot/running register setup is data-driven from the ramp_channels[]
 // table below (redriver_apply_boot / redriver_apply_running in the ramp module);
@@ -316,8 +587,8 @@ void power_up_down_redrivers(GPIO_PinState reset) {
 }
 
 void print_redriver_channel_status(uint16_t redriver_address, uint16_t channel_register_address) {
-    uint8_t status;
-    HAL_I2C_Mem_Read(&hi2c2, (redriver_address << 1) | REGISTER_READ_MASK, channel_register_address, I2C_MEMADD_SIZE_8BIT, &status, 1, 500);
+    uint8_t status = 0;
+    (void)rd_read(redriver_address, channel_register_address, &status);
     printf("Redriver 0x%02X channel 0x%02X status: 0x%02X\n", redriver_address, channel_register_address, status);
 }
 
@@ -366,6 +637,18 @@ static int      redriver_ramp_step[NUM_RAMP_CHANNELS];
 static uint32_t redriver_ramp_next[NUM_RAMP_CHANNELS];
 static int      redriver_ramp_active = 0;
 
+static void redriver_eyescan_arm(uint32_t delay_ms);
+static void redriver_eyescan_stop(void);
+// Eye scan on/off (build with -DREDRIVER_EYESCAN=0 to rule the monitor out when chasing link drops).
+#ifndef REDRIVER_EYESCAN
+#define REDRIVER_EYESCAN 1
+#endif
+#define EYESCAN_FIRST_DELAY_MS     3000U   // eye scan: first cycle after the ramp completes
+#define EYESCAN_INTERVAL_MS        10000U  // then every 10 s
+#define EYESCAN_TIMEOUT_MS         1000U   // per scan; a timeout ends that channel
+#define EYESCAN_SCANS_PER_CHANNEL  8U      // statistics per channel and cycle
+#define EYESCAN_HC_DURATION        0x3F    // 0xF8[5:0] hit-count dwell: longest (TI default 0x0F)
+
 // Move from 'from' toward 'to' by 'step' units, clamped so it never overshoots.
 static int redriver_ramp_walk(int from, int to, int step) {
     if (to >= from) {
@@ -385,10 +668,17 @@ static int redriver_ramp_dist(int a, int b) {
 // Compose and write one operating point to a channel: 0x01 = eq_stage1 (incl bypass) |
 // eq_stage2, 0x03 = eq_profile | flat_gain, 0x06[5:3] = bias. Fields are pre-positioned so
 // only the required bits of each register are set.
-static void redriver_write_setting(uint16_t addr, uint16_t chan, const redriver_setting_t *s) {
-    initialize_channel_eq(addr, chan, (uint8_t)(s->eq_stage1 | s->eq_stage2));
-    initialize_channel_eq_profile(addr, chan, (uint8_t)(s->eq_profile | s->flat_gain));
-    initialize_channel_bias(addr, chan, (uint8_t)(s->bias << 3));
+static HAL_StatusTypeDef redriver_write_setting(uint16_t addr, uint16_t chan, const redriver_setting_t *s) {
+    HAL_StatusTypeDef a = initialize_channel_eq(addr, chan, (uint8_t)(s->eq_stage1 | s->eq_stage2));
+    HAL_StatusTypeDef b = initialize_channel_eq_profile(addr, chan, (uint8_t)(s->eq_profile | s->flat_gain));
+    HAL_StatusTypeDef c = initialize_channel_bias(addr, chan, (uint8_t)(s->bias << 3));
+    return a != HAL_OK ? a : b != HAL_OK ? b : c;
+}
+
+static void dlog_setting(const char *tag, const ramp_channel_t *c, const char *mid, const redriver_setting_t *s) {
+    printf("%s %s L%u%s: 01=%02X 03=%02X bias %u", tag, dlog_dir(c->addr), dlog_lane_no(c), mid,
+           (unsigned)(uint8_t)(s->eq_stage1 | s->eq_stage2), (unsigned)(uint8_t)(s->eq_profile | s->flat_gain),
+           (unsigned)s->bias);
 }
 
 // Largest per-field distance between two operating points = number of ramp steps.
@@ -401,6 +691,10 @@ static int redriver_setting_dist(const redriver_setting_t *a, const redriver_set
     e = redriver_ramp_dist(a->bias,      b->bias);                                if (e > d) d = e;
     return d;
 }
+
+// Dock (xg_mobile_dock.c): releases the GPU's PERST# once the boot config is written, if the host is out of reset.
+extern void redriver_config_done_release_gpu(void);
+static uint8_t boot_rx_ctrl[NUM_RAMP_CHANNELS], boot_ok[NUM_RAMP_CHANNELS];
 
 // Power every channel up or down per its .enabled flag, then load each enabled
 // channel's BOOT (training) registers: RX detect + the boot operating point.
@@ -417,8 +711,22 @@ static void redriver_apply_boot(void) {
         }
         // mr_rx_det_man forces "RX termination always detected" so the redriver keeps
         // driving even if the far-end detect is marginal; en_rx_det_count left set too.
-        initialize_channel_rx_detect(c->addr, c->chan, MR_RX_DET_MAN | EN_RX_DET_COUNT);
-        redriver_write_setting(c->addr, c->chan, &c->boot);
+        HAL_StatusTypeDef rx = initialize_channel_rx_detect(c->addr, c->chan, MR_RX_DET_MAN | EN_RX_DET_COUNT);
+        boot_rx_ctrl[i] = register_data;
+        HAL_StatusTypeDef st = redriver_write_setting(c->addr, c->chan, &c->boot);
+        boot_ok[i] = (uint8_t)(rx == HAL_OK && st == HAL_OK);
+    }
+}
+
+// The per-lane BOOT lines of the last boot config (printed after the GPU has been released).
+static void redriver_report_boot(void) {
+    for (unsigned int i = 0; i < NUM_RAMP_CHANNELS; i++) {
+        const ramp_channel_t *c = &ramp_channels[i];
+        if (!c->enabled) {
+            continue;
+        }
+        dlog_setting("BOOT", c, "", &c->boot);
+        printf(" rx-det ctrl %02X HAL %s\n", boot_rx_ctrl[i], boot_ok[i] ? "OK" : "ERR");
     }
 }
 
@@ -429,7 +737,9 @@ static void redriver_apply_running(void) {
         if (!c->enabled) {
             continue;
         }
-        redriver_write_setting(c->addr, c->chan, &c->run);
+        HAL_StatusTypeDef st = redriver_write_setting(c->addr, c->chan, &c->run);
+        dlog_setting("RUN", c, "", &c->run);
+        printf(" HAL %s\n", st == HAL_OK ? "OK" : "ERR");
     }
 }
 
@@ -437,13 +747,38 @@ static void redriver_apply_running(void) {
 // I2C, applies every channel's boot config (power + training EQ = ramp step 0), then
 // schedules each enabled channel to hold boot for REDRIVER_BOOT_HOLD_MS (+ its lane
 // stagger) before walking to running. Disabled channels are powered down and skipped.
-void redriver_ramp_start(void) {
-    HAL_I2C_IsDeviceReady(&hi2c2, CPU_GPU_0_3_ADDR_I2C << 1, 1024, 1000);
-    HAL_I2C_IsDeviceReady(&hi2c2, CPU_GPU_4_7_ADDR_I2C << 1, 1024, 1000);
-    HAL_I2C_IsDeviceReady(&hi2c2, GPU_CPU_0_3_ADDR_I2C << 1, 1024, 1000);
-    HAL_I2C_IsDeviceReady(&hi2c2, GPU_CPU_4_7_ADDR_I2C << 1, 1024, 1000);
+// Redriver / GPU reset sequencing (training-timing fix). Previously the GPU left PERST# together with the host and
+// its first link training ran through just-powered redrivers at their defaults; the boot config came ~1 s later.
+// The DS320PR810 datasheet (SNLS668) suggests PD0/1 = inverted PERST#; a PD toggle starts the Rx-detect state machine.
+//  - Preferred (user's design): while the host holds reset the lanes stay powered down (PD high) and the main loop
+//    calls redriver_preconfigure() to write the boot config; on the host's reset release the dock ISR powers the
+//    lanes up and releases the GPU together, then redriver_ramp_start_preconfigured() logs and arms the ramp.
+//  - Fallback (reset window too short, MCU restart): redriver_ramp_start() with the lanes powered up and the GPU
+//    held; it writes the config, then redriver_config_done_release_gpu() (dock) releases the GPU.
+// The REG boot readback after the release shows whether the chips kept what was written while powered down.
+static HAL_StatusTypeDef boot_ready[4];
+static uint32_t preconfig_tick;
+#define PRECONFIG_READY_TRIALS 3U    // short check: the host may still be powering the dock up; retried by the caller
 
-    redriver_apply_boot();
+static void redriver_check_banks(uint32_t trials, uint32_t timeout_ms) {
+    for (int b = 0; b < 4; b++) {
+        boot_ready[b] = HAL_I2C_IsDeviceReady(&hi2c2, dlog_banks[b] << 1, trials, timeout_ms);
+    }
+}
+
+static void redriver_print_banks(void) {
+    printf("I2C banks ready:");
+    for (int b = 0; b < 4; b++) {
+        printf("%s 0x%02X %s", b ? "," : "", (unsigned)dlog_banks[b], boot_ready[b] == HAL_OK ? "OK" : "NOT READY");
+    }
+    printf("\n");
+}
+
+// After the GPU release: per-lane boot report, register readback, ramp armed.
+static void redriver_arm_after_release(void) {
+    redriver_print_banks();
+    redriver_report_boot();
+    dlog_regdump("boot", 0);
 
     uint32_t now = HAL_GetTick();
     for (unsigned int i = 0; i < NUM_RAMP_CHANNELS; i++) {
@@ -460,7 +795,57 @@ void redriver_ramp_start(void) {
     printf("Redriver boot config applied; boot->running ramp armed\n");
 }
 
+// Main-loop context while the host holds reset and the dock is powered. Quiet: no prints except I2C errors. Returns 1
+// when every bank answered and the boot config was written, 0 when a bank did not answer (nothing written; retry).
+int redriver_preconfigure(void) {
+    redriver_check_banks(PRECONFIG_READY_TRIALS, 2);
+    for (int b = 0; b < 4; b++) {
+        if (boot_ready[b] != HAL_OK) {
+            return 0;
+        }
+    }
+    rd_quiet = 1;
+    redriver_apply_boot();
+    rd_quiet = 0;
+    preconfig_tick = HAL_GetTick();
+    return 1;
+}
+
+// Main-loop context right after the dock ISR released the GPU and powered the preconfigured lanes up. No register
+// writes here: the link is already training.
+void redriver_ramp_start_preconfigured(void) {
+    redriver_eyescan_stop();
+    dlog_session_begin();
+    printf("Redriver boot config written during host reset, %lu ms before the release; lanes powered up together with "
+           "the GPU PERST# release\n", (unsigned long)(uint32_t)(HAL_GetTick() - preconfig_tick));
+    redriver_arm_after_release();
+}
+
+// Fallback: lanes powered up, GPU held in PERST# by the dock until the config is written.
+void redriver_ramp_start(void) {
+    redriver_eyescan_stop();
+    dlog_session_begin();
+    uint32_t t0 = HAL_GetTick();
+
+    rd_quiet = 1;
+    redriver_check_banks(1024, 1000);
+    for (int b = 0; b < 4; b++) {
+        if (boot_ready[b] != HAL_OK) {
+            dlog.i2c_errors[b]++;
+        }
+    }
+    redriver_apply_boot();
+    rd_quiet = 0;
+    uint32_t t1 = HAL_GetTick();
+    redriver_config_done_release_gpu();
+
+    printf("Redriver boot config written in %lu ms, before the GPU PERST# release\n", (unsigned long)(uint32_t)(t1 - t0));
+    redriver_arm_after_release();
+}
+
 void redriver_ramp_cancel(void) {
+    redriver_eyescan_stop();
+    dlog_session_end("reset");
     redriver_ramp_active = 0;
     for (unsigned int i = 0; i < NUM_RAMP_CHANNELS; i++) {
         redriver_ramp_step[i] = -1;
@@ -509,7 +894,11 @@ int redriver_ramp_pump(void) {
             .flat_gain  = (uint8_t)redriver_ramp_walk(b->flat_gain, r->flat_gain, step),
             .bias       = (uint8_t)redriver_ramp_walk(b->bias, r->bias, step),
         };
-        redriver_write_setting(c->addr, c->chan, &cur);
+        HAL_StatusTypeDef st = redriver_write_setting(c->addr, c->chan, &cur);
+        char mid[24];
+        snprintf(mid, sizeof(mid), " step %d/%d", step, max_dist < 1 ? 1 : max_dist);
+        dlog_setting("RAMP", c, mid, &cur);
+        printf(" HAL %s\n", st == HAL_OK ? "OK" : "ERR");
 
         if (step >= max_dist) {
             redriver_ramp_step[i] = -1;     // every property has reached running
@@ -525,8 +914,247 @@ int redriver_ramp_pump(void) {
         redriver_apply_running();
         redriver_ramp_active = 0;
         printf("Redriver ramp complete\n");
+        dlog.ramp_done = 1;
+        dlog.ramp_done_ms = (uint32_t)(HAL_GetTick() - dlog.start);
+        dlog_regdump("run", 1);
+        redriver_eyescan_arm(EYESCAN_FIRST_DELAY_MS);
         return 1;                       // ramp just finished
     }
 
     return 0;                           // still ramping
+}
+
+
+// ============================================================================
+// Eye scan (DS320PR810 on-chip eye monitor; registers from TI's SigCon Architect DS320PR8xx profile)
+//
+// After the ramp has finished and every EYESCAN_INTERVAL_MS after that, each enabled channel's eye monitor is run
+// EYESCAN_SCANS_PER_CHANNEL times, one I2C step per main-loop pass so the loop never blocks: BIAS_CTRL[6] enable,
+// [0] 0 -> 1 starts the FSM, EYESCAN_RESULT[5] done, [7:6] voltage range the FSM picked (shared 0xF8[7] lets it
+// pick; 0xF8[5:0] = longest hit-count dwell), [4:0] eye edge in DAC steps from 0. Eye height = 2 x step x step size
+// of that range. HIT_COUNT2[7:6]: 00 open, 01 closed, 10 over-equalized, 11 error. Each channel reports min / avg /
+// max height and how often each status came back; a scan that does not finish ends that channel. The enable bits
+// are cleared after each channel. Only runs while RST is deasserted and no ramp is active; a reset
+// (redriver_ramp_cancel) or a new boot (redriver_ramp_start) stops it.
+// ============================================================================
+#define EYESCAN_SHARED_HC_TIME     0xF8
+#define EYESCAN_AUTO_RANGE         0x80    // 0xF8[7] eyescan_vod_en: FSM picks the range (off here)
+#define EYESCAN_SHARED_RANGE       0xF9    // [7:6] eyescan_sel_v_range when auto range is off
+#define EYESCAN_RANGE_MASK         0xC0
+#define EYESCAN_RANGE_100MV        0x00    // +-100 mV, 3.125 mV per step: finest; edges up to 97 mV
+#define EYESCAN_HC_DURATION_MASK   0x3F
+#define EYESCAN_RESULT_OFFSET      0x0E
+#define EYESCAN_HIT_COUNT2_OFFSET  0x10
+#define EYESCAN_FSM_DONE           0x20
+
+static const uint16_t eyescan_banks[] = { CPU_GPU_0_3_ADDR_I2C, CPU_GPU_4_7_ADDR_I2C, GPU_CPU_0_3_ADDR_I2C, GPU_CPU_4_7_ADDR_I2C };
+static const uint16_t eyescan_step_uv[4] = { 3125, 6250, 9375, 12500 };   // +-100/200/300/400 mV ranges
+
+static struct {
+    uint8_t  armed;           // a cycle is scheduled or in progress
+    int8_t   index;           // ramp_channels[] entry being scanned; -1 = between cycles
+    uint8_t  running;         // FSM started on 'index'
+    uint8_t  ok, total;       // channels with a result / scanned this cycle
+    uint32_t due, started;
+    // current channel
+    uint8_t  scans, timeouts;
+    uint8_t  status_count[4];
+    uint32_t sum_uv, min_uv, max_uv;
+    // weakest channel per direction this cycle ([0] GPU->CPU, [1] CPU->GPU)
+    int8_t   weakest[2];
+    uint32_t weakest_uv[2];
+} eyescan = { 0, -1, 0, 0, 0, 0, 0, 0, 0, { 0, 0, 0, 0 }, 0, 0, 0, { -1, -1 }, { 0, 0 } };
+
+static void redriver_eyescan_arm(uint32_t delay_ms) {
+    if (!REDRIVER_EYESCAN) {
+        return;
+    }
+    eyescan.armed = 1;
+    eyescan.index = -1;
+    eyescan.running = 0;
+    eyescan.due = HAL_GetTick() + delay_ms;
+}
+
+// No I2C: the redrivers may already be powered down. A channel left enabled is cleared by the next boot write.
+static void redriver_eyescan_stop(void) {
+    if (eyescan.armed && eyescan.index >= 0) {
+        printf("EYE scan cancelled (reset or new boot)\n");
+    }
+    eyescan.armed = 0;
+    eyescan.index = -1;
+    eyescan.running = 0;
+}
+
+static uint8_t eyescan_read(uint16_t addr, uint16_t reg) {
+    uint8_t value = 0;
+    (void)rd_read(addr, reg, &value);
+    return value;
+}
+
+static void eyescan_write(uint16_t addr, uint16_t reg, uint8_t value) {
+    (void)rd_write(addr, reg, value);
+}
+
+static void eyescan_set_ctrl(const ramp_channel_t *c, uint8_t bits) {
+    uint8_t v = eyescan_read(c->addr, c->chan + BIAS_REGISTER_OFFSET);
+    eyescan_write(c->addr, c->chan + BIAS_REGISTER_OFFSET, (uint8_t)((v & (uint8_t)~EYESCAN_CTRL_BITS) | bits));
+}
+
+static int eyescan_next_channel(int from) {
+    for (int i = from; i < (int)NUM_RAMP_CHANNELS; i++) {
+        if (ramp_channels[i].enabled) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static int eyescan_cpu_to_gpu(const ramp_channel_t *c) {
+    return c->addr == CPU_GPU_0_3_ADDR_I2C || c->addr == CPU_GPU_4_7_ADDR_I2C;
+}
+
+static unsigned eyescan_lane(const ramp_channel_t *c) {
+    return ((c->addr & 1U) ? 4U : 0U) + c->chan / 0x20U;
+}
+
+static void eyescan_print_mv(uint32_t uv) {
+    printf("%lu.%lu", (unsigned long)(uv / 1000UL), (unsigned long)((uv % 1000UL) / 100UL));
+}
+
+static void eyescan_report(const ramp_channel_t *c) {
+    unsigned scans = eyescan.scans;
+
+    printf("EYE %s L%u (0x%02X+0x%02X): ", eyescan_cpu_to_gpu(c) ? "CPU->GPU" : "GPU->CPU", eyescan_lane(c),
+           (unsigned)c->addr, (unsigned)c->chan);
+    if (scans == 0U) {
+        printf("no result (scan not done after %u ms)\n", (unsigned)EYESCAN_TIMEOUT_MS);
+        return;
+    }
+    uint8_t eq = eyescan_read(c->addr, c->chan + EQ_CONTROL_REGISTER_OFFSET);
+    uint8_t gain = eyescan_read(c->addr, c->chan + EQ_GAIN_FLAT_GAIN_REGISTER_OFFSET);
+    uint8_t bias = eyescan_read(c->addr, c->chan + BIAS_REGISTER_OFFSET);
+    printf("min ");
+    eyescan_print_mv(eyescan.min_uv);
+    printf(" avg ");
+    eyescan_print_mv(eyescan.sum_uv / scans);
+    printf(" max ");
+    eyescan_print_mv(eyescan.max_uv);
+    printf(" mV over %u scans (open %u, closed %u, over-EQ %u, error %u, timeout %u) | 01=%02X 03=%02X bias %u\n", scans,
+           eyescan.status_count[0], eyescan.status_count[1], eyescan.status_count[2], eyescan.status_count[3],
+           eyescan.timeouts, eq, gain, (unsigned)((bias >> 3) & 7U));
+}
+
+static void eyescan_finish_channel(uint32_t now) {
+    const ramp_channel_t *c = &ramp_channels[eyescan.index];
+
+    eyescan_report(c);
+    eyescan_set_ctrl(c, 0);
+    eyescan.total++;
+    dlog.lane[eyescan.index].timeouts += eyescan.timeouts;
+    if (eyescan.scans != 0U) {
+        dlog_lane_t *dl = &dlog.lane[eyescan.index];
+        if (eyescan.min_uv < dl->min_uv) dl->min_uv = eyescan.min_uv;
+        if (eyescan.max_uv > dl->max_uv) dl->max_uv = eyescan.max_uv;
+        dl->sum_avg_uv += eyescan.sum_uv / eyescan.scans;
+        dl->cycles++;
+    }
+    if (eyescan.scans != 0U) {
+        int dir = eyescan_cpu_to_gpu(c);
+        uint32_t avg = eyescan.sum_uv / eyescan.scans;
+        eyescan.ok++;
+        if (eyescan.weakest[dir] < 0 || avg < eyescan.weakest_uv[dir]) {
+            eyescan.weakest[dir] = eyescan.index;
+            eyescan.weakest_uv[dir] = avg;
+        }
+    }
+    eyescan.running = 0;
+    eyescan.scans = 0;
+    eyescan.index = (int8_t)eyescan_next_channel(eyescan.index + 1);
+    if (eyescan.index >= 0) {
+        return;
+    }
+    printf("EYE scan done: %u of %u channels", (unsigned)eyescan.ok, (unsigned)eyescan.total);
+    for (int dir = 0, first = 1; dir < 2; dir++) {
+        if (eyescan.weakest[dir] < 0) {
+            continue;
+        }
+        printf("%s weakest %s L%u avg ", first ? ";" : ",", dir ? "CPU->GPU" : "GPU->CPU",
+               eyescan_lane(&ramp_channels[eyescan.weakest[dir]]));
+        eyescan_print_mv(eyescan.weakest_uv[dir]);
+        printf(" mV");
+        first = 0;
+    }
+    printf("; next in %u s\n", (unsigned)(EYESCAN_INTERVAL_MS / 1000U));
+    dlog.eye_cycles++;
+    eyescan.due = now + EYESCAN_INTERVAL_MS;
+}
+
+// Main-loop context, RST deasserted and no ramp active. One I2C step per call.
+void redriver_eyescan_pump(void) {
+    if (!eyescan.armed) {
+        return;
+    }
+    uint32_t now = HAL_GetTick();
+
+    if (eyescan.index < 0) {
+        if ((int32_t)(now - eyescan.due) < 0) {
+            return;
+        }
+        printf("EYE scan start (DS320PR810 eye monitor, %u scans per lane, longest dwell, fixed +-100 mV range)\n",
+               (unsigned)EYESCAN_SCANS_PER_CHANNEL);
+        for (unsigned int b = 0; b < sizeof(eyescan_banks) / sizeof(eyescan_banks[0]); b++) {
+            uint8_t v = eyescan_read(eyescan_banks[b], EYESCAN_SHARED_HC_TIME);
+            // Fixed finest range: auto range let the FSM jump between +-100/200 mV (12.5-25 mV height steps), too coarse
+            // to tell lane 6's good and bad link-ups apart (capture 20261103_102208).
+            v = (uint8_t)((v & (uint8_t)~(EYESCAN_HC_DURATION_MASK | EYESCAN_AUTO_RANGE)) | EYESCAN_HC_DURATION);
+            eyescan_write(eyescan_banks[b], EYESCAN_SHARED_HC_TIME, v);
+            v = eyescan_read(eyescan_banks[b], EYESCAN_SHARED_RANGE);
+            eyescan_write(eyescan_banks[b], EYESCAN_SHARED_RANGE, (uint8_t)((v & (uint8_t)~EYESCAN_RANGE_MASK) | EYESCAN_RANGE_100MV));
+        }
+        eyescan.ok = eyescan.total = 0;
+        eyescan.weakest[0] = eyescan.weakest[1] = -1;
+        eyescan.running = 0;
+        eyescan.scans = 0;
+        eyescan.index = (int8_t)eyescan_next_channel(0);
+        if (eyescan.index < 0) {
+            eyescan.due = now + EYESCAN_INTERVAL_MS;
+            return;
+        }
+    }
+
+    const ramp_channel_t *c = &ramp_channels[eyescan.index];
+    if (!eyescan.running) {
+        if (eyescan.scans == 0U) {
+            eyescan.timeouts = 0;
+            memset(eyescan.status_count, 0, sizeof(eyescan.status_count));
+            eyescan.sum_uv = eyescan.max_uv = 0;
+            eyescan.min_uv = 0xFFFFFFFFUL;
+        }
+        eyescan_set_ctrl(c, EYESCAN_ENABLE);                    // FSM bit 0 first, so the next write is a 0 -> 1 start
+        eyescan_set_ctrl(c, EYESCAN_ENABLE | EYESCAN_FSM_EN);
+        eyescan.running = 1;
+        eyescan.started = now;
+        return;
+    }
+
+    uint8_t result = eyescan_read(c->addr, c->chan + EYESCAN_RESULT_OFFSET);
+    if ((result & EYESCAN_FSM_DONE) == 0U) {
+        if ((uint32_t)(now - eyescan.started) < EYESCAN_TIMEOUT_MS) {
+            return;
+        }
+        eyescan.timeouts++;
+        eyescan_finish_channel(now);
+        return;
+    }
+    uint32_t uv = 2UL * (result & 0x1FU) * eyescan_step_uv[(result >> 6) & 3U];
+    uint8_t status = (uint8_t)((eyescan_read(c->addr, c->chan + EYESCAN_HIT_COUNT2_OFFSET) >> 6) & 3U);
+    eyescan.status_count[status]++;
+    eyescan.sum_uv += uv;
+    if (uv < eyescan.min_uv) eyescan.min_uv = uv;
+    if (uv > eyescan.max_uv) eyescan.max_uv = uv;
+    eyescan.scans++;
+    eyescan.running = 0;
+    if (eyescan.scans >= EYESCAN_SCANS_PER_CHANNEL) {
+        eyescan_finish_channel(now);
+    }
 }

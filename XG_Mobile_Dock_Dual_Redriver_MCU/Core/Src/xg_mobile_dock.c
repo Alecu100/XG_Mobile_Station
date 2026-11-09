@@ -53,6 +53,9 @@ typedef struct {
     int i2cSize;
     volatile unsigned char i2cRegData1;
     volatile int redriver_boot_pending;
+    volatile int redrivers_preconfigured;   // boot config written while the host held reset (lanes powered down)
+    volatile int release_preconfigured;     // the last reset release found them preconfigured (GPU released in the ISR)
+    volatile uint32_t preconfig_next;       // next preconfigure attempt while in reset
 } state_t;
 
 static state_t gState;
@@ -60,9 +63,13 @@ static state_t gState;
 extern void fans_start(void);
 extern void fans_stop(void);
 extern void redriver_ramp_start(void);
+extern void redriver_ramp_start_preconfigured(void);
+extern int  redriver_preconfigure(void);
 extern int  redriver_ramp_pump(void);
 extern void redriver_ramp_cancel(void);
 extern int  redriver_ramp_is_active(void);
+extern void redriver_eyescan_pump(void);
+extern void redriver_linkstate_pump(void);
 extern void power_up_down_redrivers(GPIO_PinState reset);
 extern void print_redrivers_status();
 
@@ -184,13 +191,49 @@ void set_perst(GPIO_PinState host_reset) {
                       host_reset == GPIO_PIN_RESET ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
 
+static volatile uint32_t host_reset_release_tick;
+
+// Redrivers first (training-timing fix): called by redriver_ramp_start() once the boot config is written. Releases
+// the GPU's PERST# if the host is still out of reset; IRQs are off so a host reset edge cannot slip in between the
+// check and the release (the RST ISR asserts PERST# again on the next edge either way).
+void redriver_config_done_release_gpu(void) {
+    uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    int host_running = HAL_GPIO_ReadPin(RST_GPIO_Port, RST_Pin) == GPIO_PIN_SET;
+    if (host_running) {
+        set_perst(GPIO_PIN_SET);
+    }
+    __set_PRIMASK(primask);
+    if (host_running) {
+        printf("GPU PERST# released %lu ms after the host reset release (redrivers configured first)\n",
+               (unsigned long)(HAL_GetTick() - host_reset_release_tick));
+    } else {
+        printf("GPU PERST# kept asserted: host is in reset again\n");
+    }
+}
+
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     if (GPIO_Pin == RST_Pin) {
         GPIO_PinState reset = HAL_GPIO_ReadPin(RST_GPIO_Port, RST_Pin);
-        // mirror host reset onto downstream PERST# through the inverting transistor
-        // (fast, timing-critical path)
-        set_perst(reset);
-        power_up_down_redrivers(reset);
+        // Fast, timing-critical path (see redriver_ramp_start_preconfigured in redriver.c):
+        //  - host reset asserted: GPU PERST# asserted and the redriver lanes powered down (PD high) at once; the
+        //    main loop then writes the redriver boot config while the host holds reset (redriver_preconfigure).
+        //  - host reset released: lanes powered up (PD low starts the redrivers' Rx detect); if the boot config is
+        //    already in, the GPU is released in the same breath, else it stays in reset until the main loop has
+        //    written the config (redriver_ramp_start -> redriver_config_done_release_gpu).
+        if (reset == GPIO_PIN_RESET) {
+            set_perst(reset);
+            power_up_down_redrivers(reset);
+            gState.redrivers_preconfigured = 0;   // the ramp moved them off the boot point: write it again
+            gState.preconfig_next = HAL_GetTick();
+        } else {
+            host_reset_release_tick = HAL_GetTick();
+            power_up_down_redrivers(reset);
+            gState.release_preconfigured = gState.redrivers_preconfigured;
+            if (gState.release_preconfigured) {
+                set_perst(reset);
+            }
+        }
         // Do NOT run the redriver (re)init here. It performs long, blocking I2C
         // (HAL_I2C_IsDeviceReady with 1024 trials plus dozens of Mem_Write/Read, each
         // with 500 ms timeouts). Running that inside this EXTI ISR stalls the CPU for
@@ -199,15 +242,21 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
         // next edge is delayed -> the GPU/host tears down the PCIe link. Defer the
         // heavy init to the main loop (thread context) instead.
         if (reset == GPIO_PIN_SET) {
-            // coming out of reset: redrivers are powered up, request a boot re-init
+            // coming out of reset: report (preconfigured) or configure-then-release (fallback) in the main loop
             gState.redriver_boot_pending = 1;
         } else {
             // going into reset: redrivers are powered down, cancel any pending init
             gState.redriver_boot_pending = 0;
         }
-        printf("Pin changed: RST = %d\n", reset == GPIO_PIN_RESET);
+        printf("Pin changed: RST = %d%s\n", reset == GPIO_PIN_RESET,
+               reset == GPIO_PIN_SET ? (gState.release_preconfigured ? " (GPU released, redrivers preconfigured)"
+                                                                     : " (GPU held until the redrivers are configured)")
+                                     : "");
     } else if (GPIO_Pin == PWREN_Pin) {
         gState.power_enable = HAL_GPIO_ReadPin(PWREN_GPIO_Port, PWREN_Pin) == GPIO_PIN_RESET;
+        if (!gState.power_enable) {
+            gState.redrivers_preconfigured = 0;   // power going away: the redrivers may lose what was written
+        }
         printf("Pin changed: PWREN = %d\n", gState.power_enable);
     } else {
         if (gState.debounce_pins) {
@@ -242,7 +291,13 @@ void init_gpio_state(state_t *state) {
     printf("PWREN = %d, ", state->power_enable);
     GPIO_PinState reset = HAL_GPIO_ReadPin(RST_GPIO_Port, RST_Pin);
     printf("RST = %d, ", reset == GPIO_PIN_RESET);
+    // Host in reset: GPU in reset and lanes powered down; the main loop preconfigures the redrivers. Host already out
+    // of reset (MCU restart while the laptop runs): PERST# follows the host as before so a running GPU is not reset;
+    // the MCU_RESET state rewrites the boot config (redriver_ramp_start, its release hook is then a no-op).
     set_perst(reset);
+    host_reset_release_tick = HAL_GetTick();
+    state->redrivers_preconfigured = 0;
+    state->preconfig_next = HAL_GetTick();
     power_up_down_redrivers(reset);
 }
 
@@ -362,9 +417,11 @@ void main_fsm_iteration(void) {
     if (gState.redriver_boot_pending) {
         gState.redriver_boot_pending = 0;
         redriver_ramp_cancel();          // abort any ramp still in flight from a prior cycle
-        // redriver_ramp_start() applies each channel's boot config, then holds it for
-        // REDRIVER_BOOT_HOLD_MS (the training window) before walking to running.
-        redriver_ramp_start();
+        if (gState.release_preconfigured) {
+            redriver_ramp_start_preconfigured();   // GPU and lanes already released by the RST ISR: log + arm ramp
+        } else {
+            redriver_ramp_start();                 // fallback: configure, then release the GPU
+        }
     }
     // Drive the boot->running EQ/flat-gain ramp. Pump only while a ramp is in
     // progress; redriver_ramp_pump() returns 1 on the step that finishes (snapping
@@ -373,9 +430,26 @@ void main_fsm_iteration(void) {
     if (HAL_GPIO_ReadPin(RST_GPIO_Port, RST_Pin) == GPIO_PIN_SET) {
         if (redriver_ramp_is_active()) {
             redriver_ramp_pump();
+        } else {
+            redriver_eyescan_pump();     // armed by the ramp's end; one I2C step per pass
         }
+        redriver_linkstate_pump();       // RX-detect status of every lane once a second (detailed log)
     } else {
         redriver_ramp_cancel();
+        // Host holds reset: write the boot config into the powered-down lanes (retried every 50 ms until every bank
+        // answers). The flag is only set if the host is still in reset, so a release in the middle takes the fallback.
+        uint32_t now = HAL_GetTick();
+        if (!gState.redrivers_preconfigured && gState.power_enable && (int32_t)(now - gState.preconfig_next) >= 0) {
+            gState.preconfig_next = now + 50U;
+            if (redriver_preconfigure()) {
+                uint32_t primask = __get_PRIMASK();
+                __disable_irq();
+                if (HAL_GPIO_ReadPin(RST_GPIO_Port, RST_Pin) == GPIO_PIN_RESET) {
+                    gState.redrivers_preconfigured = 1;
+                }
+                __set_PRIMASK(primask);
+            }
+        }
     }
 
     //printf("Enter main FSM with state = %s\n", gFSMStateStrings[gState.fsm]);
