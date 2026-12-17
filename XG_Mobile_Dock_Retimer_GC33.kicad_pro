@@ -1151,8 +1151,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "XG_Mobile_Dock_Retimer.kicad_sch",
-        "name": "XG_Mobile_Dock_Retimer",
+        "filename": "XG_Mobile_Dock_Retimer_GC33.kicad_sch",
+        "name": "XG_Mobile_Dock_Retimer_GC33",
         "uuid": "f97e6956-ab08-42cb-8fed-03fa58e87f0e"
       }
     ],
@@ -1162,7 +1162,7 @@
   "sheets": [
     [
       "f97e6956-ab08-42cb-8fed-03fa58e87f0e",
-      "XG_Mobile_Dock_Retimer"
+      "XG_Mobile_Dock_Retimer_GC33"
     ],
     [
       "ee7d8714-c34c-4773-b74b-c8779559fec9",
