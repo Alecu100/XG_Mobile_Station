@@ -62,10 +62,10 @@
           "hatch_thickness": 1.0,
           "min_clearance": 0.0,
           "min_island_area": 10.0,
-          "min_thickness": 0.25,
+          "min_thickness": 0.1,
           "pad_connection": 1,
           "remove_islands": 0,
-          "thermal_relief_gap": 0.5,
+          "thermal_relief_gap": 0.3,
           "thermal_relief_spoke_width": 0.5
         }
       },
@@ -131,18 +131,6 @@
         ],
         [
           "zones_intersect|112445000|40670000|1ba62f57-d36d-4c8c-b694-b885ca2fb037|c1d0d102-c677-4b94-bf4a-44912ba4064a",
-          ""
-        ],
-        [
-          "zones_intersect|115521414|112915052|091a02f8-f7fa-4f73-9851-fde8c47451f7|e7d88416-dbe4-4b2a-8b5e-2e46a7f8e691",
-          ""
-        ],
-        [
-          "zones_intersect|115750824|112864094|3b01dcc7-3738-4ae3-b395-b0a953d718b5|e7bda8c5-87a9-46f5-a9e9-0da0ccb07ea2",
-          ""
-        ],
-        [
-          "zones_intersect|115769896|113007350|365fe19d-cd71-47c1-8e36-98c23ac1c04a|e7bda8c5-87a9-46f5-a9e9-0da0ccb07ea2",
           ""
         ],
         [
