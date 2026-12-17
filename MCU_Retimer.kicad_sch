@@ -6456,12 +6456,6 @@
 			(uuid "8c36fbb8-38b4-40d7-a2ec-418be6b6655d")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C75")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C75")
@@ -6563,12 +6557,6 @@
 			(uuid "a9f2c3e5-bbad-43d5-ab20-ed87a00dec98")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C31")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C31")
@@ -6647,12 +6635,6 @@
 			(uuid "f3e3543a-593f-4ea8-8616-2ee97349d9ba")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR088")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR088")
@@ -6792,12 +6774,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "R?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R34")
 					(unit 1)
 				)
 			)
@@ -7034,12 +7010,6 @@
 			(uuid "d31f21bc-cfb6-4908-8250-ddbbe09b69f4")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C95")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C95")
@@ -7122,12 +7092,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0125")
 					(unit 1)
 				)
 			)
@@ -7277,12 +7241,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "J12")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "J12")
@@ -7419,12 +7377,6 @@
 			(uuid "8b407d2c-6bbc-4771-94fe-ffb4dacb8dbd")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R46")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R46")
@@ -7505,12 +7457,6 @@
 			(uuid "da863b54-edff-46b0-8b84-b18569121b50")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR093")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR093")
@@ -7746,12 +7692,6 @@
 			(uuid "a8b8172c-7afb-4450-9455-9de6ca257818")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C100")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C100")
@@ -7833,12 +7773,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -7963,12 +7897,6 @@
 			(uuid "ea949948-1f21-4154-ae6b-0e9dbe22a364")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "CRYSTAL1")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "CRYSTAL1")
@@ -8048,12 +7976,6 @@
 			(uuid "a15ad4ad-817a-4905-8e74-ceea6f2d7c73")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0111")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR0111")
@@ -8159,12 +8081,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "R?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R76")
 					(unit 1)
 				)
 			)
@@ -8300,12 +8216,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "D15")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "D15")
@@ -8385,12 +8295,6 @@
 			(uuid "986fd403-eed7-4917-9980-794243807a83")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0119")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR0119")
@@ -8626,12 +8530,6 @@
 			(uuid "4bdb7f51-75c4-4f02-9b72-ea7b021b07e4")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C34")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C34")
@@ -8769,12 +8667,6 @@
 			(uuid "3da1e9e8-0168-4bef-a7de-a8098d39c95e")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R16")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R16")
@@ -8852,12 +8744,6 @@
 			(uuid "9a63b018-5dd8-49be-914b-950b50c51ef7")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR089")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR089")
@@ -8959,12 +8845,6 @@
 			(uuid "f8536ab7-cd74-432c-8046-d32e6e3eaca3")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C99")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C99")
@@ -9049,12 +8929,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0128")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR0128")
@@ -9134,12 +9008,6 @@
 			(uuid "34c4fa40-1951-466b-a701-6a18882c54d4")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0113")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR0113")
@@ -9251,12 +9119,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "J16")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "J16")
@@ -9334,12 +9196,6 @@
 			(uuid "48a47519-f942-4582-8f19-d1d4ab42b91a")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR073")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR073")
@@ -9447,12 +9303,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "C?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C129")
 					(unit 1)
 				)
 			)
@@ -9566,12 +9416,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R75")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R75")
@@ -9650,12 +9494,6 @@
 			(uuid "f2d857a7-ca71-4e80-99ce-25b7fab5116e")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR087")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR087")
@@ -9790,12 +9628,6 @@
 			(uuid "22f2f30b-01c1-481c-a305-21a3625c6a94")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R85")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R85")
@@ -9877,12 +9709,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -9999,12 +9825,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "J?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "J19")
 					(unit 1)
 				)
 			)
@@ -10250,12 +10070,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R20")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R20")
@@ -10369,12 +10183,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "Q?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "Q16")
 					(unit 1)
 				)
 			)
@@ -10611,12 +10419,6 @@
 			(uuid "ff09eb61-1a8f-46d5-9e56-6e8d7a68e1f4")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C96")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C96")
@@ -10916,12 +10718,6 @@
 			(uuid "a27056d9-e176-49b3-b7b8-599ca2fa6932")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "U12")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "U12")
@@ -11002,12 +10798,6 @@
 			(uuid "5d942bc1-ca6d-4b8b-87a2-1bf133e9851d")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR091")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR091")
@@ -11110,12 +10900,6 @@
 			(uuid "3c4ea2ad-2bc9-45b3-9e90-acbe02b2d49c")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C76")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C76")
@@ -11196,12 +10980,6 @@
 			(uuid "c133442e-93fa-4650-8ef5-7939500c661a")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR090")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR090")
@@ -11281,12 +11059,6 @@
 			(uuid "4232cb46-be96-460c-b3cc-83c715709d82")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR092")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR092")
@@ -11369,12 +11141,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0126")
 					(unit 1)
 				)
 			)
@@ -11620,12 +11386,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R86")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R86")
@@ -11859,12 +11619,6 @@
 			(uuid "1d467151-b1c7-40eb-9e69-eb2dc492c40d")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C32")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C32")
@@ -12012,12 +11766,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "J?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "J10")
 					(unit 1)
 				)
 			)
@@ -12320,12 +12068,6 @@
 			(uuid "a27056d9-e176-49b3-b7b8-599ca2fa6933")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "U12")
-					(unit 2)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "U12")
@@ -12405,12 +12147,6 @@
 			(uuid "36ee053c-21d3-414a-b981-dd15bd40a009")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0114")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR0114")
@@ -12497,12 +12233,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0120")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR0120")
@@ -12584,12 +12314,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -12826,12 +12550,6 @@
 			(uuid "5baa815d-8691-4156-8266-7cb878996da4")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C98")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C98")
@@ -12974,12 +12692,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R74")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R74")
@@ -13065,12 +12777,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR01")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR01")
@@ -13153,12 +12859,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#FLG?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#FLG06")
 					(unit 1)
 				)
 			)
@@ -13404,12 +13104,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R19")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R19")
@@ -13494,12 +13188,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR036")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR036")
@@ -13581,12 +13269,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -13703,12 +13385,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "J?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "J18")
 					(unit 1)
 				)
 			)
@@ -13862,12 +13538,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "J11")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "J11")
@@ -13984,12 +13654,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "Q17")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "Q17")
@@ -14074,12 +13738,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR068")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR068")
@@ -14157,12 +13815,6 @@
 			(uuid "826ada3e-50f3-4870-afdb-ccf49b98f127")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR074")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR074")
@@ -14269,12 +13921,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "TH?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "TH1")
 					(unit 1)
 				)
 			)
@@ -14511,12 +14157,6 @@
 			(uuid "98fc1366-d55f-450e-8537-d5040763ac94")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C94")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C94")
@@ -14752,12 +14392,6 @@
 			(uuid "1c629b2f-1530-418a-adb2-b93d18fe476e")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C101")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C101")
@@ -14991,12 +14625,6 @@
 			(uuid "f11e764d-f623-485d-89e8-1a93ec57a414")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C97")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "C97")
@@ -15103,12 +14731,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "C?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C128")
 					(unit 1)
 				)
 			)
@@ -15231,12 +14853,6 @@
 			(uuid "ab2b2433-660d-4689-b11e-9b993f67f558")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "SW3")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "SW3")
@@ -15379,12 +14995,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R84")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R84")
@@ -15467,12 +15077,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -15718,12 +15322,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R77")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R77")
@@ -15805,12 +15403,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -15956,12 +15548,6 @@
 					(unit 1)
 				)
 			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "R33")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "R33")
@@ -16041,12 +15627,6 @@
 			(uuid "d4e8fa83-b13c-425b-bf2b-72d3329628bc")
 		)
 		(instances
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR0112")
-					(unit 1)
-				)
-			)
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
 					(reference "#PWR0112")
@@ -16128,12 +15708,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "#PWR?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -16244,12 +15818,6 @@
 			(project "MCU_Retimer"
 				(path "/e44dba81-61f4-41e9-92bb-329e30057892"
 					(reference "C?")
-					(unit 1)
-				)
-			)
-			(project "XG_Mobile_Dock_Retimer"
-				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e/ee7d8714-c34c-4773-b74b-c8779559fec9"
-					(reference "C130")
 					(unit 1)
 				)
 			)
