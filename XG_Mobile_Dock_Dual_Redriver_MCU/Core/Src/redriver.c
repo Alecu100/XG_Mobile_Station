@@ -223,7 +223,7 @@ static ramp_channel_t ramp_channels[] = {
     { GPU_CPU_4_7_ADDR_I2C, CHANNEL_6_REGISTER, CHANNEL_DISABLED,
       { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
       { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
-      RAMP_STEP_MS, 7 * EQ2_STAGE1 },
+      RAMP_STEP_MS, 7 * RAMP_STAGGER_MS },
     { GPU_CPU_4_7_ADDR_I2C, CHANNEL_7_REGISTER, CHANNEL_DISABLED,
       { .eq_stage1 = EQ19_STAGE1, .eq_stage2 = EQ19_STAGE2, .eq_profile = EQ19_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
       { .eq_stage1 = EQ5_STAGE1,  .eq_stage2 = EQ5_STAGE2,  .eq_profile = EQ5_PROFILE, .flat_gain = FLAT_GAIN_LEVEL_0, .bias = BIAS_LEVEL_1 },
