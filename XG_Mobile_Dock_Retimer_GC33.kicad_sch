@@ -38445,7 +38445,7 @@
 		(uuid "17ceb431-e66a-482d-8033-330c7b5948ef")
 	)
 	(label "HSOT2P"
-		(at 193.04 359.41 180)
+		(at 193.04 361.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38675,7 +38675,7 @@
 		(uuid "2b1dbc90-bfda-4480-95d4-1013c415c85f")
 	)
 	(label "HSOT0P"
-		(at 193.04 369.57 180)
+		(at 193.04 372.11 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38915,7 +38915,7 @@
 		(uuid "43a767cf-15b9-4a84-9b3a-76892b3681ca")
 	)
 	(label "HSOT0N"
-		(at 193.04 372.11 180)
+		(at 193.04 369.57 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39005,7 +39005,7 @@
 		(uuid "499010c2-0f1e-4466-a145-ecfa196231ea")
 	)
 	(label "HSOT1P"
-		(at 193.04 364.49 180)
+		(at 193.04 367.03 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39135,7 +39135,7 @@
 		(uuid "53df523e-3e5e-4031-9f6d-485114393c47")
 	)
 	(label "HSO1N"
-		(at 167.64 367.03 180)
+		(at 167.64 364.49 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39155,7 +39155,7 @@
 		(uuid "54b21ec2-c737-4cfd-b494-50b2bc96cbcb")
 	)
 	(label "HSO1P"
-		(at 167.64 364.49 180)
+		(at 167.64 367.03 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39295,7 +39295,7 @@
 		(uuid "603c9f1f-bbaa-4c17-a5fa-5ee7574900e3")
 	)
 	(label "HSOT2N"
-		(at 193.04 361.95 180)
+		(at 193.04 359.41 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39375,7 +39375,7 @@
 		(uuid "6519b858-6cd0-44ce-9e7f-e471d538d3c8")
 	)
 	(label "HSO2P"
-		(at 167.64 359.41 180)
+		(at 167.64 361.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39835,7 +39835,7 @@
 		(uuid "888d7823-7813-4703-ac91-dc142d517d37")
 	)
 	(label "HSOT3P"
-		(at 193.04 354.33 180)
+		(at 193.04 356.87 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40145,7 +40145,7 @@
 		(uuid "a1f473db-68a1-4df9-b1e9-ea7733aa59a4")
 	)
 	(label "HSOT1N"
-		(at 193.04 367.03 180)
+		(at 193.04 364.49 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40315,7 +40315,7 @@
 		(uuid "b24ded8f-63b4-49b8-a8a0-07ae50e5329f")
 	)
 	(label "HSO0P"
-		(at 167.64 369.57 180)
+		(at 167.64 372.11 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40365,7 +40365,7 @@
 		(uuid "bd163623-9af5-4750-a030-1090ec8ccd49")
 	)
 	(label "HSO2N"
-		(at 167.64 361.95 180)
+		(at 167.64 359.41 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40505,7 +40505,7 @@
 		(uuid "c6314fdc-ed91-49cb-be22-488393a0fa79")
 	)
 	(label "HSO0N"
-		(at 167.64 372.11 180)
+		(at 167.64 369.57 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40535,7 +40535,7 @@
 		(uuid "cb4215f1-ae51-4266-901e-4997766b93cb")
 	)
 	(label "HSO3N"
-		(at 167.64 356.87 180)
+		(at 167.64 354.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40905,7 +40905,7 @@
 		(uuid "ec1b8288-5a8d-4808-8d75-26bbe4e0aabc")
 	)
 	(label "HSOT3N"
-		(at 193.04 356.87 180)
+		(at 193.04 354.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40955,7 +40955,7 @@
 		(uuid "f2399b0c-0942-46fa-8b0a-023c6ec28835")
 	)
 	(label "HSO3P"
-		(at 167.64 354.33 180)
+		(at 167.64 356.87 180)
 		(effects
 			(font
 				(size 1.27 1.27)
