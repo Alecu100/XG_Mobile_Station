@@ -38295,7 +38295,7 @@
 		(uuid "030d27d0-4cff-4b4a-9c09-48ae09ef7f25")
 	)
 	(label "HSIL6P"
-		(at 184.15 336.55 0)
+		(at 184.15 339.09 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38355,7 +38355,7 @@
 		(uuid "0813358e-c5e1-41b2-9fa2-01a3f3b6e1af")
 	)
 	(label "HSIL0N"
-		(at 184.15 394.97 0)
+		(at 184.15 392.43 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38525,7 +38525,7 @@
 		(uuid "1ec8b090-5b17-47b0-b925-d7fdba63e80b")
 	)
 	(label "HSIL5N"
-		(at 184.15 344.17 0)
+		(at 184.15 341.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38655,7 +38655,7 @@
 		(uuid "283642cc-baf2-438c-8358-8bb825c7d05e")
 	)
 	(label "HSIL2P"
-		(at 184.15 382.27 0)
+		(at 184.15 384.81 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38665,7 +38665,7 @@
 		(uuid "29d02b8c-3f37-46f1-aa11-bb94214aa9f9")
 	)
 	(label "HSIL1N"
-		(at 184.15 389.89 0)
+		(at 184.15 387.35 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38885,7 +38885,7 @@
 		(uuid "42b3942e-8b3c-4680-9962-27b4e1605dfc")
 	)
 	(label "HSIL2N"
-		(at 184.15 384.81 0)
+		(at 184.15 382.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39065,7 +39065,7 @@
 		(uuid "4d464dd7-b4ad-48dc-8fb4-ed60a56567db")
 	)
 	(label "HSIL1P"
-		(at 184.15 387.35 0)
+		(at 184.15 389.89 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39325,7 +39325,7 @@
 		(uuid "615c2eeb-7055-496b-9575-27483ccebd51")
 	)
 	(label "HSIL6N"
-		(at 184.15 339.09 0)
+		(at 184.15 336.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39335,7 +39335,7 @@
 		(uuid "61735d89-83c6-42ae-9ca8-bdb551f45d1d")
 	)
 	(label "HSIL7N"
-		(at 184.15 334.01 0)
+		(at 184.15 331.47 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39475,7 +39475,7 @@
 		(uuid "6afe2225-46d2-4e4a-96a6-cfd97ecd1119")
 	)
 	(label "HSIL3N"
-		(at 184.15 379.73 0)
+		(at 184.15 377.19 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39625,7 +39625,7 @@
 		(uuid "74485c3e-e0de-4b99-a02a-b141fe7b8925")
 	)
 	(label "HSIL5P"
-		(at 184.15 341.63 0)
+		(at 184.15 344.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40165,7 +40165,7 @@
 		(uuid "a21b3395-0a64-4e14-b390-fb4207f39429")
 	)
 	(label "HSIL7P"
-		(at 184.15 331.47 0)
+		(at 184.15 334.01 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40255,7 +40255,7 @@
 		(uuid "ac2656a9-9e4d-452a-a1a3-d97906dcd34f")
 	)
 	(label "HSIL3P"
-		(at 184.15 377.19 0)
+		(at 184.15 379.73 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40495,7 +40495,7 @@
 		(uuid "c5894fe1-0fe5-4851-b744-cdc05eddeeb9")
 	)
 	(label "HSIL4N"
-		(at 184.15 349.25 0)
+		(at 184.15 346.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40545,7 +40545,7 @@
 		(uuid "cc182447-2447-48f9-9db3-5ee5cef8c1d1")
 	)
 	(label "HSIL0P"
-		(at 184.15 392.43 0)
+		(at 184.15 394.97 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40995,7 +40995,7 @@
 		(uuid "f4b33968-3822-4840-95d7-7a22a173b39e")
 	)
 	(label "HSIL4P"
-		(at 184.15 346.71 0)
+		(at 184.15 349.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
