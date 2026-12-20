@@ -39145,7 +39145,7 @@
 		(uuid "54383d26-43a3-4b3c-bcf8-a6757d1ed9b6")
 	)
 	(label "CLKP"
-		(at 311.15 77.47 180)
+		(at 311.15 74.93 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40125,7 +40125,7 @@
 		(uuid "9ffa3f90-6a2d-4148-991a-d6cc6d7e8f81")
 	)
 	(label "CLKN"
-		(at 311.15 74.93 180)
+		(at 311.15 77.47 180)
 		(effects
 			(font
 				(size 1.27 1.27)
