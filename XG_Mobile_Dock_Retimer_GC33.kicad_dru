@@ -1,0 +1,11 @@
+(version 1)
+
+(rule "PCIe outer - microstrip"
+    (layer outer)
+    (condition "A.hasNetclass('PCIe Signal') && A.inDiffPair('*')")
+    (constraint diff_pair_gap (min 0.098mm) (opt 0.1016mm) (max 0.110mm)))
+
+(rule "PCIe inner - stripline"
+    (layer inner)
+    (condition "A.hasNetclass('PCIe Signal') && A.inDiffPair('*')")
+    (constraint diff_pair_gap (min 0.155mm) (opt 0.160mm) (max 0.168mm)))
