@@ -39261,7 +39261,7 @@
 		(uuid "5678cbdb-9693-4ab9-9bcb-01a9b75ebce9")
 	)
 	(label "HSI4N"
-		(at 242.57 430.53 0)
+		(at 242.57 433.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39321,7 +39321,7 @@
 		(uuid "5b7ee81c-6472-451b-8869-505b5d91ee89")
 	)
 	(label "HSI4P"
-		(at 242.57 433.07 0)
+		(at 242.57 430.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
