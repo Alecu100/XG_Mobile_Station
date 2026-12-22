@@ -22743,12 +22743,6 @@
 		(uuid "57085e88-d87b-41fd-94ba-9e2296f8651a")
 	)
 	(junction
-		(at 201.93 166.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5752283d-22e4-4869-b5cd-b2e7ff368c36")
-	)
-	(junction
 		(at 218.44 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -39787,7 +39781,7 @@
 		(uuid "79e6d254-8844-4dcc-9649-832751d6b273")
 	)
 	(label "HSOL0P"
-		(at 184.15 433.07 180)
+		(at 184.15 430.53 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40867,7 +40861,7 @@
 		(uuid "e169cb38-2e4b-4fe5-9418-5f460242e7a1")
 	)
 	(label "HSOL0N"
-		(at 184.15 430.53 180)
+		(at 184.15 433.07 180)
 		(effects
 			(font
 				(size 1.27 1.27)
