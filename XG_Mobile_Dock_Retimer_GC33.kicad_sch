@@ -38769,7 +38769,7 @@
 		(uuid "1514a699-e73d-4eec-9190-4d750c5e20a6")
 	)
 	(label "C_RXN"
-		(at 204.47 179.07 0)
+		(at 204.47 173.99 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39329,7 +39329,7 @@
 		(uuid "4962c37b-96b2-4839-b561-d43a1ce842eb")
 	)
 	(label "C_RXP"
-		(at 204.47 173.99 0)
+		(at 204.47 179.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40049,7 +40049,7 @@
 		(uuid "7ad51ec1-4667-4dbc-a212-5523f64b5de9")
 	)
 	(label "C_RXP"
-		(at 120.65 76.2 0)
+		(at 120.65 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40589,7 +40589,7 @@
 		(uuid "ab9c57e9-8f01-4be4-bf79-98a0fab7bce6")
 	)
 	(label "C_RXN"
-		(at 120.65 73.66 0)
+		(at 120.65 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
