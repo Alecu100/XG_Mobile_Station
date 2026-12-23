@@ -21807,6 +21807,12 @@
 		(uuid "1e8c281b-8f41-49bf-bec6-97e2d26e1918")
 	)
 	(junction
+		(at 308.61 339.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1edb2c88-8485-41cf-85cb-045a52491738")
+	)
+	(junction
 		(at 290.83 510.54)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -24963,6 +24969,12 @@
 		(uuid "d5a7d17b-d4f3-4dcb-a74d-57e8c7e136a2")
 	)
 	(junction
+		(at 308.61 330.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d5ee36e6-3e7b-40f7-83c3-c2e54e798b46")
+	)
+	(junction
 		(at 415.29 186.69)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -27537,6 +27549,16 @@
 			(type default)
 		)
 		(uuid "1ec9670f-b55d-4f62-b580-acce2415e4be")
+	)
+	(wire
+		(pts
+			(xy 313.69 330.2) (xy 308.61 330.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ed590fa-a093-4215-883c-e39dec9cddd3")
 	)
 	(wire
 		(pts
@@ -33130,6 +33152,16 @@
 	)
 	(wire
 		(pts
+			(xy 308.61 330.2) (xy 308.61 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ea94702-8e3c-446a-9a85-8eb3b6b53abd")
+	)
+	(wire
+		(pts
 			(xy 356.87 469.9) (xy 387.35 469.9)
 		)
 		(stroke
@@ -33227,6 +33259,16 @@
 			(type default)
 		)
 		(uuid "90adc4a1-0982-4bfb-a4da-e83abfc44820")
+	)
+	(wire
+		(pts
+			(xy 313.69 321.31) (xy 308.61 321.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90bb3574-5caa-4f0c-9953-0a68b866c231")
 	)
 	(wire
 		(pts
@@ -35197,6 +35239,16 @@
 			(type default)
 		)
 		(uuid "bcb9070b-5500-4fe2-8628-7d5437e9da5c")
+	)
+	(wire
+		(pts
+			(xy 308.61 321.31) (xy 308.61 330.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcc26f6a-c847-4efb-8600-a05fd071b819")
 	)
 	(wire
 		(pts
@@ -44209,6 +44261,106 @@
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
 					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TH1620CTJ:TH1620CTJ")
+		(at 318.77 321.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "04e829c1-051a-4724-a485-794f8e0d2215")
+		(property "Reference" "CN4"
+			(at 322.58 321.3099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" ""
+			(at 318.77 321.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TH1620CTJ:SMD_BD4.0-D2.5"
+			(at 318.77 321.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://item.szlcsc.com/datasheet/TH1620CTJ/3539790.html"
+			(at 318.77 321.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 318.77 321.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Number" "TH1620CTJ"
+			(at 318.77 321.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3020123"
+			(at 318.77 321.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e1892398-0285-48ff-b255-08b6cad97ea8")
+		)
+		(instances
+			(project "XG_Mobile_Dock_Retimer_GC33"
+				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
+					(reference "CN4")
 					(unit 1)
 				)
 			)
@@ -59690,6 +59842,106 @@
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
 					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TH1620CTJ:TH1620CTJ")
+		(at 318.77 330.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "38696bc7-1fee-415d-9e24-1d4f4f7f0d47")
+		(property "Reference" "CN3"
+			(at 322.58 330.1999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" ""
+			(at 318.77 330.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TH1620CTJ:SMD_BD4.0-D2.5"
+			(at 318.77 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://item.szlcsc.com/datasheet/TH1620CTJ/3539790.html"
+			(at 318.77 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 318.77 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Number" "TH1620CTJ"
+			(at 318.77 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3020123"
+			(at 318.77 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5bd8e6da-8b79-45ce-8c1f-ee2b30e94cdb")
+		)
+		(instances
+			(project "XG_Mobile_Dock_Retimer_GC33"
+				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
+					(reference "CN3")
 					(unit 1)
 				)
 			)
