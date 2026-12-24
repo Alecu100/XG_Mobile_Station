@@ -572,25 +572,19 @@ def distribute_selection(oracle, runs, paired_path, skip, skew, short_net, thick
     return placements, added
 
 # ----------------------------------------------------------------------------- partner mirror
-def plan_partner_mirror(oracle, p, pruns):
-    """Mirror the meander onto the partner: swell its width opposite each bump (where the meander has
-    moved away, so there is room), back to w0 opposite the gaps -- on the partner's own straight
-    centerline, so its length (and the pair skew) is unchanged and the intra-pair gap is preserved.
-    Returns (partner_run, edges) or None if no aligned straight partner run covers the bump span."""
-    factor_p = PARTNER_FACTOR if PARTNER_FACTOR else THICKEN_FACTOR
-    if factor_p <= 1.0 + 1e-9:
-        return None
+def _match_partner_runs(p, pruns):
+    """Assign EACH bump to the nearest parallel straight partner run that fully covers that bump.
+    (Requiring one run to span every bump dropped the whole mirror when the partner had a fillet, via
+    or bend anywhere alongside the meander.) Returns ([(run, sa, vx, vy, [bump indices])], n_missed)."""
     A, B = p["run"]["a"], p["run"]["b"]
-    ux, uy = B[0] - A[0], B[1] - A[1]; L = math.hypot(ux, uy)
+    L = math.hypot(B[0] - A[0], B[1] - A[1])
     if L < 1e-6:
-        return None
-    ux, uy = ux / L, uy / L
-    h = p["h"]; N = p["N"]; s0 = p["s0"]; layer = p["layer"]
-    pitch_b = (2 * h + W_TOP) + GAP_BUMPS
-    s_lo, s_hi = s0, s0 + (N - 1) * pitch_b + (2 * h + W_TOP)
-    best = None; bestd = 1e9
-    for R in pruns:
-        if R["layer"] != layer:
+        return [], p["N"]
+    ux, uy = (B[0] - A[0]) / L, (B[1] - A[1]) / L
+    h = p["h"]; pitch_b = (2 * h + W_TOP) + GAP_BUMPS
+    cands = []
+    for idx, R in enumerate(pruns):
+        if R["layer"] != p["layer"]:
             continue
         vx, vy = R["b"][0] - R["a"][0], R["b"][1] - R["a"][1]; Lv = math.hypot(vx, vy)
         if Lv < 1e-6:
@@ -598,18 +592,36 @@ def plan_partner_mirror(oracle, p, pruns):
         vx, vy = vx / Lv, vy / Lv
         if abs(vx * uy - vy * ux) > 0.02:                # not parallel to the meander run
             continue
-        sa = (R["a"][0] - A[0]) * ux + (R["a"][1] - A[1]) * uy
-        sb = (R["b"][0] - A[0]) * ux + (R["b"][1] - A[1]) * uy
-        if min(sa, sb) > s_lo + 1e-3 or max(sa, sb) < s_hi - 1e-3:
-            continue                                     # doesn't span the bumps
         perp = abs((R["a"][0] - A[0]) * (-uy) + (R["a"][1] - A[1]) * ux)
         if perp < 0.05 or perp > 1.0:                    # not the adjacent partner run
             continue
-        if perp < bestd:
-            bestd, best = perp, (R, sa, vx, vy)
-    if not best:
+        sa = (R["a"][0] - A[0]) * ux + (R["a"][1] - A[1]) * uy
+        sb = (R["b"][0] - A[0]) * ux + (R["b"][1] - A[1]) * uy
+        cands.append((perp, idx, min(sa, sb), max(sa, sb), (sa, vx, vy)))
+    chosen = {}; missed = 0
+    for k in range(p["N"]):
+        b0 = p["s0"] + k * pitch_b; b1 = b0 + 2 * h + W_TOP
+        ok = [c for c in cands if c[2] <= b0 + 1e-3 and c[3] >= b1 - 1e-3]
+        if not ok:
+            missed += 1; continue
+        c = min(ok, key=lambda q: (q[0], q[1]))
+        chosen.setdefault(c[1], (c[4], []))[1].append(k)
+    return [(pruns[i],) + geo + (ks,) for i, (geo, ks) in chosen.items()], missed
+
+def plan_partner_mirror(oracle, p, match):
+    """Mirror the bumps listed in `match` onto that partner run: swell its width opposite each bump
+    (where the meander has moved away, so there is room), back to w0 opposite the gaps -- on the
+    partner's own straight centerline, so its length (and the pair skew) is unchanged and the
+    intra-pair gap is preserved. Returns (partner_run, edges, n_bumps_swelled) or None."""
+    factor_p = PARTNER_FACTOR if PARTNER_FACTOR else THICKEN_FACTOR
+    if factor_p <= 1.0 + 1e-9:
         return None
-    R, sa, vx, vy = best
+    A, B = p["run"]["a"], p["run"]["b"]
+    ux, uy = B[0] - A[0], B[1] - A[1]; L = math.hypot(ux, uy)
+    ux, uy = ux / L, uy / L
+    h = p["h"]; s0 = p["s0"]; layer = p["layer"]
+    pitch_b = (2 * h + W_TOP) + GAP_BUMPS
+    R, sa, vx, vy, bumps = match
     duv = vx * ux + vy * uy
     def ppt(s):
         t = (s - sa) * duv
@@ -626,7 +638,7 @@ def plan_partner_mirror(oracle, p, pruns):
         widths = [width for (lo, hi, width) in existing_spans if lo - 1e-6 <= s <= hi + 1e-6]
         return max(widths) if widths else w0p
     def wprof(s):
-        for k in range(N):
+        for k in bumps:
             b0 = s0 + k * pitch_b
             if b0 - 1e-9 <= s <= b0 + 2 * h + W_TOP + 1e-9:
                 if s <= b0 + h:
@@ -643,7 +655,7 @@ def plan_partner_mirror(oracle, p, pruns):
     cuts = set([smin, smax])
     for lo, hi, _ in existing_spans:
         cuts.add(lo); cuts.add(hi)
-    for k in range(N):
+    for k in bumps:
         b0 = s0 + k * pitch_b
         for j in range(steps + 1):                        # uniform sub-segs on BOTH slopes and the flat
             cuts.add(b0 + h * j / steps)
@@ -651,7 +663,7 @@ def plan_partner_mirror(oracle, p, pruns):
             cuts.add(b0 + h + W_TOP + h * j / steps)
     cuts = sorted(c for c in cuts if smin - 1e-9 <= c <= smax + 1e-9)
     def bump_of(s):
-        for k in range(N):
+        for k in bumps:
             b0 = s0 + k * pitch_b
             if b0 - 1e-9 <= s <= b0 + 2 * h + W_TOP + 1e-9:
                 return k
@@ -682,7 +694,7 @@ def plan_partner_mirror(oracle, p, pruns):
     # Shape each swell into a clean, symmetric, single-peak bulge: walking outward from the bump centre
     # the width may only stay level or shrink, and the two symmetric sub-segs at each offset share the
     # smaller width. This erases any residual clamp sawtooth while never widening past what fits.
-    for k in range(N):
+    for k in bumps:
         groups = {}
         for j, r in enumerate(raw):
             if r[3] == k:
@@ -694,30 +706,57 @@ def plan_partner_mirror(oracle, p, pruns):
                 raw[j][2] = max(raw[j][5], run)
     edges = [(q0, q1, wm, "pexc" if wm > w0p + 1e-9 else "pbase")
              for (q0, q1, wm, k, coff, old_w) in raw]
-    if not any(k == "pexc" for (_, _, _, k) in edges):
-        return None
-    return R, edges
+    swelled = len(set(r[3] for r in raw if r[3] >= 0 and r[2] > r[5] + 1e-4))
+    return R, edges, swelled
 
 def _plan_partners(data, oracle, placements, short_net, partner_net):
-    if not PARTNER_THICKEN:
+    if not PARTNER_THICKEN or not placements:
         return
-    pruns = build_runs(data, order_path(data, partner_net))
-    used = set()
+    factor_p = PARTNER_FACTOR if PARTNER_FACTOR else THICKEN_FACTOR
+    if factor_p <= 1.0 + 1e-9:
+        print("  partner thickening off (factor <= 1.0)")
+        return
+    # Chain ALL partner copper, not just the part reachable from the retimer pad.
+    els = [dict(kind="seg", a=t["a"], b=t["b"], w=t["w"], layer=t["layer"], ref=t)
+           for t in data["seg_by_net"][partner_net]]
+    els += [dict(kind="arc", a=t["a"], b=t["b"], w=t["w"], layer=t["layer"], ref=t)
+            for t in data["arc_by_net"][partner_net]]
+    pruns = build_runs(data, order_chain(els))
+    originals = {id(R): [m["obj"] for m in R["members"]] for R in pruns}
+    plans = {}                       # id(run) -> [owner placement, run, latest edges]
+    total = sum(p["N"] for p in placements); missed = 0; swelled = 0
     for p in placements:
-        pm = plan_partner_mirror(oracle, p, pruns)
-        if not pm:
-            continue
-        R, pedges = pm
-        key = tuple(sorted(id(m["obj"]) for m in R["members"]))
-        if key in used:
-            continue
-        used.add(key)
-        p["pnet"] = partner_net
-        p["premoves"] = [m["obj"] for m in R["members"]]
-        p["pedges"] = pedges
+        matches, miss = _match_partner_runs(p, pruns)
+        missed += miss
+        for match in matches:
+            pm = plan_partner_mirror(oracle, p, match)
+            if not pm:
+                continue
+            R, pedges, n = pm
+            if not n:
+                continue
+            swelled += n
+            # Several meanders can sit opposite the SAME partner run. Carry the widths planned so far in
+            # the run's members (plan_partner_mirror keeps them as a floor), so the last plan holds all.
+            R["members"] = [dict(a=q0, b=q1, w=w) for (q0, q1, w, _) in pedges]
+            if id(R) in plans:
+                plans[id(R)][2] = pedges
+            else:
+                plans[id(R)] = [p, R, pedges]
+    for owner, R, pedges in plans.values():
+        owner["pnet"] = partner_net
+        owner.setdefault("premoves", []).extend(originals[id(R)])
+        owner.setdefault("pedges", []).extend(pedges)
         for (q0, q1, w, kind) in pedges:
             if kind == "pexc":
-                oracle.add_bump(q0, q1, w, p["layer"], partner_net)
+                oracle.add_bump(q0, q1, w, owner["layer"], partner_net)
+    note = ""
+    if missed:
+        note += "; %d not beside a straight partner section" % missed
+    if total - missed - swelled:
+        note += "; %d blocked by clearance" % (total - missed - swelled)
+    print("  partner %s: thickened opposite %d of %d bump(s)%s"
+          % (data["netname"][partner_net].split("/")[-1], swelled, total, note))
 
 # ----------------------------------------------------------------------------- modes
 def run_auto(data, oracle):
