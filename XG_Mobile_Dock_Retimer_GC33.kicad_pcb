@@ -31616,6 +31616,17 @@
 			(uuid "f1cf1561-3c52-4310-a875-8a5b834431b7")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/TH1620CTJ.step"
+			(offset
+				(xyz -2.8 8.5 -1.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "XG_Mobile:Hole_3.2mm"
 		(layer "F.Cu")
@@ -33525,6 +33536,17 @@
 			(uuid "0a5c7682-ac7f-476e-a2d6-5a0280462d6b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/TH1620CTJ.step"
+			(offset
+				(xyz -2.8 8.5 -1.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0201_0603Metric"
 		(layer "F.Cu")
@@ -34526,6 +34548,17 @@
 			(uuid "e49d0432-c0c7-40c6-93c4-4d1ce835b32b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/TH1620CTJ.step"
+			(offset
+				(xyz -2.8 8.5 -1.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
@@ -39051,6 +39084,17 @@
 			(uuid "e0dee3b2-b7a7-4834-974e-4422dc7509bc")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/TH1620CTJ.step"
+			(offset
+				(xyz -2.8 8.5 -1.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
