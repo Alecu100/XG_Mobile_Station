@@ -60,9 +60,9 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.0,
+          "min_clearance": 0.1,
           "min_island_area": 10.0,
-          "min_thickness": 0.25,
+          "min_thickness": 0.1,
           "pad_connection": 1,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
@@ -111,10 +111,6 @@
         ],
         [
           "courtyards_overlap|213643000|97743000|63edd011-7063-4ef4-b4cd-25481a9b8369|a8ba57b7-8772-4288-a93d-d78c89fef951",
-          ""
-        ],
-        [
-          "track_dangling|196608016|83043016|ca2f7e1f-ea58-4a8b-ba20-fb574320db2a|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
