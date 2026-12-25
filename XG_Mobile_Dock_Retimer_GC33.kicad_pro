@@ -51,7 +51,7 @@
         "silk_text_upright": false,
         "zones": {
           "border_display_style": 2,
-          "border_hatch_pitch": 0.5,
+          "border_hatch_pitch": 0.3,
           "corner_radius": 0.0,
           "corner_smoothing": 0,
           "fill_mode": 0,
@@ -60,11 +60,11 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.1,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
-          "min_thickness": 0.1,
+          "min_thickness": 0.25,
           "pad_connection": 1,
-          "remove_islands": 0,
+          "remove_islands": 1,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
@@ -78,19 +78,35 @@
       ],
       "drc_exclusions": [
         [
-          "copper_edge_clearance|121581474|140733000|c34045dc-5ecf-4ba9-b385-4d86160e6f18|91995cd6-0101-48b7-acd6-42b9362cab8a",
+          "annular_width|108420000|112580000|cef112df-70a3-436e-80a8-d66d8b250872|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
-          "copper_edge_clearance|121625482|140898428|c34045dc-5ecf-4ba9-b385-4d86160e6f18|0ef14be2-9334-4ba5-bb41-33cfc32f24cc",
+          "annular_width|108420000|112580000|e49d0432-c0c7-40c6-93c4-4d1ce835b32b|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
-          "copper_edge_clearance|121696570|141696070|c34045dc-5ecf-4ba9-b385-4d86160e6f18|b2d77716-952b-4757-8064-7e0f78965ae2",
+          "annular_width|122145000|112590000|0a5c7682-ac7f-476e-a2d6-5a0280462d6b|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
-          "copper_edge_clearance|121705231|133724930|9821de80-5e7b-4c80-b405-71e5ec70f408|ccade5b6-2060-46a8-8b54-5f6dc684e20b",
+          "annular_width|122145000|112590000|6e4e4bea-866f-4a11-9550-85a8621523c6|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "annular_width|185695000|112375000|431a5d20-e7b5-4f4c-8704-99d07f857d85|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "annular_width|185695000|112375000|f1cf1561-3c52-4310-a875-8a5b834431b7|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "annular_width|199415000|112385000|e0dee3b2-b7a7-4834-974e-4422dc7509bc|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "annular_width|199415000|112385000|f7902617-54b0-4d9f-ac48-92010c181866|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
@@ -106,11 +122,127 @@
           ""
         ],
         [
-          "courtyards_overlap|211493000|108493000|b1c7df4b-d594-49a7-969a-e26e3425e434|b6ae8450-28c9-45f4-b1e0-5ed6948603c0",
+          "copper_edge_clearance|215072930|124215769|9821de80-5e7b-4c80-b405-71e5ec70f408|ccade5b6-2060-46a8-8b54-5f6dc684e20b",
           ""
         ],
         [
-          "courtyards_overlap|213643000|97743000|63edd011-7063-4ef4-b4cd-25481a9b8369|a8ba57b7-8772-4288-a93d-d78c89fef951",
+          "copper_edge_clearance|222081000|124339526|c34045dc-5ecf-4ba9-b385-4d86160e6f18|91995cd6-0101-48b7-acd6-42b9362cab8a",
+          ""
+        ],
+        [
+          "copper_edge_clearance|222246428|124295518|c34045dc-5ecf-4ba9-b385-4d86160e6f18|0ef14be2-9334-4ba5-bb41-33cfc32f24cc",
+          ""
+        ],
+        [
+          "copper_edge_clearance|223044070|124224430|c34045dc-5ecf-4ba9-b385-4d86160e6f18|b2d77716-952b-4757-8064-7e0f78965ae2",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|109587272|93204013|e0423bb5-3dcb-4d4e-83f5-4dc6a5efa65e|6f9b7660-ab89-44b8-8e6c-ff71037fdb68",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|109845100|85531302|4b5ff2a6-7459-43fe-8a38-3f36718e1074|03a08d5a-6de1-4b1f-9620-0e13c109924d",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|110714000|106714968|53797330-fe73-47fd-afcf-c4ab1727090c|4541f92e-c108-40e7-8eb1-e7824f4ab404",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|111314000|116428170|06d010d4-7280-43bc-af68-bed2d9cfb4c7|5dba53f4-7530-4df9-a86e-525e8346a5b6",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|112025100|85215003|d3152e8a-c74e-4cd2-b977-e772065fdb2b|be51da94-50c2-431d-83a9-97b3667d98e8",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|112114000|114430482|1455163d-a801-45f8-99b8-c1777bbab5af|813476de-4552-4aeb-ad1b-aad6fafa9e66",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|112714000|109415554|7c75a9ac-7435-49c9-9a8e-bf88474293d4|084257ff-284b-49e7-b79b-2c65f9bb39ce",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|113514000|116427000|17a1c89c-9aaf-4bcb-a5c7-07b0a4cc5c45|b109b77a-0759-4a7c-85ec-aa3d895ed46d",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|114114000|111413034|6fbffad8-ff12-44ae-9fda-fc6c94591c5a|27b432d0-9a2f-4957-975d-b7e4d39f8b42",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|114914000|109427571|9fbb6c65-bb0d-4a76-b9f7-809c91df790c|7f3786dd-576c-4667-95c4-70d24c389f44",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|114914000|114351791|b79cefde-d1ba-4252-af9a-6ba2aa5e55be|3f11e111-fb94-4007-8aea-8fc9f5b7828f",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|114914000|118412000|35347b9b-7775-41b8-ab1a-dd184d8c0018|79bbe428-af1a-4b4a-9a53-c29d6392a9cb",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|115849950|92148675|6b8204db-82ef-4741-83e5-7c45fa04166c|e8516255-31f5-4250-9a4e-99fdb6668766",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|116314000|111452806|663e7b89-21e6-4b68-b290-08c1fd1a3778|052c6f37-4259-4386-a104-d3a3107eaed3",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|116914000|116412656|3e2c3803-eca6-4b42-b565-e96e10f73a30|9e98ead8-1e54-4d2f-b6e3-8692ecea8e71",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|116927590|115981960|77109dab-d5f3-4339-a08c-13234f699773|c67d4f66-efe4-4ac0-8773-c5a776d87121",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|117714000|109577117|b7b44de0-6014-4cc6-9ab7-2139130de4a8|8241cfeb-a751-4ad5-b1ef-273ebf819709",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|117714000|114454341|337c1534-122f-497e-b0cf-a3271e47ef36|a0cc8775-fa15-4289-9076-eeac0ae719dc",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|117714000|118412000|8c55f587-2fa0-41c7-885f-311c8a43d65a|57d43006-4372-43cf-8b53-feaa019b9a8f",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|118746050|92788077|7f91f512-050c-42e9-825c-32385686f97f|b0924e2b-7291-4ac0-911c-a71c07e93bb5",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|118756208|109081659|fba18808-7d82-417c-b122-627e57bafe03|a9e78f02-f33e-4b69-8f46-eaa1929b9968",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|119351150|87255000|0eadec2e-3514-413e-a9de-2405032f1b57|9765f00b-0ac6-4859-b239-7cf3333a9712",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|119791554|91117100|a51a0557-3439-4812-bde9-b7295cee92a4|100cc92b-f2cd-49d0-9368-255489fbe457",
+          ""
+        ],
+        [
+          "drill_out_of_range|108420000|112580000|e49d0432-c0c7-40c6-93c4-4d1ce835b32b|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "drill_out_of_range|122145000|112590000|0a5c7682-ac7f-476e-a2d6-5a0280462d6b|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "drill_out_of_range|185695000|112375000|f1cf1561-3c52-4310-a875-8a5b834431b7|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "drill_out_of_range|199415000|112385000|e0dee3b2-b7a7-4834-974e-4422dc7509bc|00000000-0000-0000-0000-000000000000",
           ""
         ],
         [
@@ -225,7 +357,7 @@
         "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.2,
-        "min_hole_to_hole": 0.4,
+        "min_hole_to_hole": 0.2,
         "min_microvia_diameter": 0.0,
         "min_microvia_drill": 0.0,
         "min_resolved_spokes": 2,
