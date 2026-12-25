@@ -5,8 +5,8 @@ Walks both traces of a pair outward from the SELECTED VIAS OR PADS and splits th
 every bend, pad / BGA breakout, via and jog becomes a signed step (+ = P longer). Opposite steps cancel
 each other (a right bend and a left bend, for example), across the whole net. Only the UNMATCHED steps are
 corrected, each as close as possible to where it arises, and a map shows what cancelled what.
-Works in passes, largest shape first:
-    for each reach (near, then anywhere):  large -> medium -> small -> tiny -> exact trim
+Each correction is made with as few and as large waves as fit nearby (up to H_MAX), then smaller ones, then
+farther away.
 Snakes sit on the side facing away from the partner. Both traces are thickened to offset lost coupling:
 the partner widens as the snake swings away and narrows again as it comes back.
 
@@ -36,7 +36,7 @@ except ImportError:
 
 # ----------------------------------------------------------------------------- knobs (mm)
 APPLY         = True
-ACTION        = "tune"        # "tune" | "revert" | "history"
+ACTION        = "tune"        # "tune" | "revert" (last step) | "revert_all" | "history"
 RETIMER_REF   = "U1"          # start here when tracks, not vias, are selected
 
 # what to correct
@@ -46,9 +46,12 @@ MIN_FIX     = 0.03            # smaller leftovers are added to the nearest bigge
 END_TOL     = 0.010           # skew allowed to remain
 LASTING     = 3.0             # reporting only: skew counts as "lasting" when it persists this far
 
-# passes: (name, height, flat top). Tried in this order.
-PASSES      = [("large", 0.30, 0.10), ("medium", 0.185, 0.0), ("small", 0.12, 0.0), ("tiny", 0.07, 0.0)]
-REACH       = [2.0, 1000.0]   # first look this close to the mismatch with every size, then anywhere
+# wave size: one wave of exactly the needed size is tried first; if it does not fit, 2 smaller ones, then 3...
+H_MAX       = 0.35            # tallest wave allowed (raise for bigger, fewer waves)
+H_MIN       = 0.06            # smallest wave worth making when splitting
+FLAT        = 0.10            # flat top on waves taller than 0.25
+COMBINE     = 4.0             # unmatched bends within this distance share one bigger correction (0 = off)
+REACH       = [3.0, 1000.0]   # first look this close to the mismatch with every size, then anywhere
 PREFER_AFTER = 0.3            # treat a spot BEFORE the mismatch as this much farther away
 
 # shape
@@ -668,7 +671,7 @@ class Wall:
     """The filled ground beside the traces. A wave pushes that ground back by the zone clearance; if less
     than the zone's minimum width were left, KiCad would drop the fill there and open the side wall."""
     def __init__(self, board, data):
-        self.grid = collections.defaultdict(list); self.need = {}; self.clear = {}; self.added = []
+        self.grid = collections.defaultdict(list); self.need = {}; self.zone = {}; self.clear = {}; self.added = []
         self.unfilled = 0; self.hits = 0
         self.grounds = set(n for n, nm in data["netname"].items() if WALL_NET.upper() in (nm or "").upper())
         if not WALL_CHECK:
@@ -681,7 +684,7 @@ class Wall:
                     self.clear[t["net"]] = max(rule, to_mm(t["obj"].GetOwnClearance(t["layer"])))
                 except Exception:
                     self.clear[t["net"]] = max(rule, CLEAR)
-        gaps = {}
+        gaps = {}; biggest = {}
         for num, z in enumerate(board.Zones()):
             if z.GetIsRuleArea() or WALL_NET.upper() not in (z.GetNetname() or "").upper():
                 continue
@@ -700,7 +703,9 @@ class Wall:
                 except Exception:
                     own = 0.0
                 width = to_mm(z.GetMinThickness()) if WALL_MIN is None else WALL_MIN
-                self.need[layer] = max(self.need.get(layer, (0.0, 0.0))[0], width), max(self.need.get(layer, (0.0, 0.0))[1], own)
+                self.zone[num] = width; size = sum(abs(polys.Outline(i).Area()) for i in range(polys.OutlineCount()))
+                if size > biggest.get(layer, 0.0):         # the main ground pour sets the clearance on this layer
+                    biggest[layer] = size; self.need[layer] = (width, own)
                 gaps[layer] = max(gaps.get(layer, 0.0), to_mm(z.GetThermalReliefGap()))
         for n, pd in enumerate(data["pads"]):              # ground pads are part of the wall, thermal gap included
             if WALL_NET.upper() not in (pd["obj"].GetNetname() or "").upper():
@@ -732,7 +737,7 @@ class Wall:
         return max(self.clear.get(net, CLEAR), self.need[layer][1]) if WALL_GAP is None else WALL_GAP
 
     def ground(self, p, d, layer, reach):
-        """First stretch of ground met going from p in direction d: (from, to), or None within reach."""
+        """First stretch of ground met going from p in direction d: (from, to, minimum width) or None."""
         # Look a little farther than reach so that a stretch starting near its end is measured correctly.
         far = reach + 0.6; q = (p[0] + d[0] * far, p[1] + d[1] * far); seen = set(); hits = collections.defaultdict(list)
         for c in cells(min(p[0], q[0]), min(p[1], q[1]), max(p[0], q[0]), max(p[1], q[1]), 0.02):
@@ -747,23 +752,23 @@ class Wall:
                 if 0 < t <= far:
                     hits[num].append(t)
         spans = []
-        for ts in hits.values():                           # the start point is trace copper, so it is outside
+        for num, ts in hits.items():                       # the start point is trace copper, so it is outside
             ts.sort(); ts += [far] if len(ts) % 2 else []
-            spans += list(zip(ts[::2], ts[1::2]))
+            spans += [(a, b, self.zone.get(num, 0.0)) for a, b in zip(ts[::2], ts[1::2])]
         spans.sort(); out = None
-        for a, b in spans:
+        for a, b, width in spans:
             if out is None:
                 if b - a > 1e-5:
-                    out = [a, b]
+                    out = [a, b, width]
             elif a <= out[1] + 1e-4:
-                out[1] = max(out[1], b)
+                out[1] = max(out[1], b); out[2] = max(out[2], width)
             else:
                 break
         return out if out and out[0] <= reach else None
 
     def slack(self, p, d, layer, net, ext):
         """Spare wall width at one section once trace copper + clearance reaches `ext` from p."""
-        g = self.ground(p, d, layer, ext); need = self.need[layer][0] + WALL_MARGIN
+        g = self.ground(p, d, layer, ext); need = (g[2] if g else 0.0) + WALL_MARGIN
         if g is None or g[0] >= ext - 1e-6:                # no wall here, or the wave does not touch it
             return 1e9
         sl = g[1] - ext - need
@@ -777,7 +782,7 @@ class Wall:
     def neck(self, oracle, q0, q1, w, layer, net, skip, tracks):
         """Spare width of the narrowest ground neck, in ANY direction, between this piece of copper and other
         nets. Only necks that carry ground today count. Returns 1e9 when nothing is at risk."""
-        need, own = self.need[layer]; need += WALL_MARGIN; mine = self.clearance(net, layer); worst = 1e9; seen = set()
+        need = max(self.zone.values()) + WALL_MARGIN; mine = self.clearance(net, layer); worst = 1e9; seen = set()
         for c in cells(min(q0[0], q1[0]), min(q0[1], q1[1]), max(q0[0], q1[0]), max(q0[1], q1[1]), 0.9):
             for kind, o in oracle.grid.get(c, ()):
                 if id(o) in seen:
@@ -822,7 +827,7 @@ class Wall:
                     d, x, y, tw = best
                     g = self.ground(y, ((x[0] - y[0]) / d, (x[1] - y[1]) / d), layer, d)
                     if g and g[1] - g[0] > 0.01 and g[0] < d - r:
-                        worst = left
+                        worst = min(worst, left + need - (g[2] or self.need[layer][0]) - WALL_MARGIN)
         return worst
 
 def reach_profile(path, dx, clr):
@@ -1036,6 +1041,24 @@ def partner_extra(h, w0, flat):
         _extra[key] = sum(math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]) for e in ed) - dx - 1.0 if ed else 0.0
     return _extra[key]
 
+def combine(steps):
+    """Bends close together whose leftovers point the same way share one, bigger correction."""
+    for br in set(q["branch"] for q in steps):
+        group = []
+        for q in sorted((q for q in steps if q["branch"] == br and abs(q["left"]) >= MIN_FIX), key=lambda q: q["s"]) + [None]:
+            if q and group and q["left"] * group[0]["left"] > 0 and q["s"] - group[0]["s"] <= COMBINE:
+                group.append(q); continue
+            if len(group) > 1:
+                mid = sum(abs(x["left"]) * x["s"] for x in group) / sum(abs(x["left"]) for x in group)
+                main = min(group, key=lambda x: abs(x["s"] - mid))
+                for x in group:
+                    if x is not main:
+                        main["left"] += x["left"]; main["todo"] += x["todo"]; x["left"] = x["todo"] = 0.0; x["with"] = main
+            group = [q] if q else []
+
+def size_name(h):
+    return "large" if h >= 0.25 else "medium" if h >= 0.15 else "small" if h >= 0.10 else "tiny"
+
 def tune_net(pair, routes, log):
     """Correct only the skew that no other feature of the same net pair cancels.
     routes: [dict(bp, bn, rp, rn, rows)], one per direction from the start point."""
@@ -1047,38 +1070,41 @@ def tune_net(pair, routes, log):
     if not all_runs:
         return steps
     before = (sum(r["rows"][-1][2] for r in routes), max(lasting(r["rows"]) for r in routes))
-    w0 = all_runs[0]["w"]; trim = PASSES[-1]; first = len(log); saved = [[list(x) for x in r["rows"]] for r in routes]
+    combine(steps)
+    lengths = collections.Counter()                         # the pair's real routing width, not a wide pad stub
+    for run in all_runs:
+        lengths[round(run["w"], 4)] += run_len(run)
+    w0 = lengths.most_common(1)[0][0]; first = len(log); saved = [[list(x) for x in r["rows"]] for r in routes]
     for far, reach in enumerate(REACH):
         if far:                                             # a distant wave only helps the total
             cancel(steps, 1e9, False); fold_small(steps)
-        for name, h, flat in list(PASSES) + [("trim", trim[1], trim[2])]:
-            unit = cell_gain(h, w0)
-            for q in steps:
-                while abs(q["left"]) >= max(END_TOL, unit if name != "trim" else 0.0):
-                    need = abs(q["left"]); sign = 1.0 if q["left"] > 0 else -1.0; hh = h
-                    if name == "trim":
-                        count = max(1, int(math.ceil(need / unit - 1e-6)))
-                        hh = solve_h(need / count + partner_extra(solve_h(need / count, w0, h), w0, flat), w0, 1.2 * h)
-                    else:
-                        count = max(1, int(need / unit + 1e-6)); rest = need - count * unit
-                        if 1e-4 < rest < 0.03:              # stretch slightly rather than leave a crumb
-                            h2 = solve_h(need / count + partner_extra(h, w0, flat), w0, h * 1.35)
-                            hh = h2 if h2 <= h * 1.3 else h
-                    net, key, idx = (nets[1], "rn", 1) if sign > 0 else (nets[0], "rp", 0)
-                    cell = None                             # P longer -> lengthen N, and the reverse
-                    order = [q["branch"]] + ([b for b in range(len(routes)) if b != q["branch"]] if far else [])
+        for q in steps:
+            way = 1.0 if q["left"] > 0 else -1.0
+            while way * q["left"] >= END_TOL:               # an overshoot is never 'fixed' on the opposite trace
+                need = abs(q["left"]); sign = way; cell = None
+                net, key, idx = (nets[1], "rn", 1) if sign > 0 else (nets[0], "rp", 0)      # lengthen the shorter one
+                order = [q["branch"]] + ([b for b in range(len(routes)) if b != q["branch"]] if far else [])
+                for count in range(1, 60):                  # one wave of exactly the right size, else 2, 3, ...
+                    h = solve_h(need / count, w0, 1.5); flat = FLAT if h >= 0.25 else 0.0
+                    h = solve_h(need / count + partner_extra(h, w0, flat), w0, 1.5)
+                    if h > H_MAX:
+                        continue
+                    if h < H_MIN and count > 1:
+                        break
                     for b in order:
                         at = routes[b]["rows"][q["row"]][idx] if b == q["branch"] else 0.0
-                        cell = pair.add(net, routes[b][key], at, hh, flat, reach)
+                        cell = pair.add(net, [r for r in routes[b][key] if abs(r["w"] - w0) < 5e-4], at, h, flat, reach)
                         if cell:
                             break
-                    if not cell:
+                    if cell:
                         break
-                    delta = -sign * (cell["gain"] - partner_extra(hh, w0, flat)); q["left"] += delta
-                    if abs(q["left"]) < 1e-4:
-                        q["left"] = 0.0
-                    shift(routes[b]["rows"], idx, cell["pos"], delta)
-                    log.append((name, net, q["pt"], cell, abs(cell["pos"] - at) + (0.0 if b == q["branch"] else q["s"]), reach))
+                if not cell:
+                    break
+                delta = -sign * (cell["gain"] - partner_extra(h, w0, flat)); q["left"] += delta
+                if abs(q["left"]) < 1e-3:
+                    q["left"] = 0.0
+                shift(routes[b]["rows"], idx, cell["pos"], delta)
+                log.append((size_name(h), net, q["pt"], cell, abs(cell["pos"] - at) + (0.0 if b == q["branch"] else q["s"]), reach))
     after = max(lasting(r["rows"]) for r in routes)
     if len(log) > first and abs(before[0]) <= END_TOL and after > 0.8 * before[1]:
         for entry in log[first:]:                           # total was fine and nothing got better: undo
@@ -1098,11 +1124,14 @@ def print_map(steps, names):
         if abs(q["amt"]) < 0.005:
             continue
         where = "(%.2f, %.2f)" % q["pt"]
-        if q["notes"] and abs(q["todo"]) < 0.002:
+        if q["notes"] and abs(q["todo"]) < 0.002 and not q.get("with"):
             m, o, d = max(q["notes"], key=lambda n: n[0])
             why = "cancelled by %s at (%.2f, %.2f), %.1f mm away" % (o["name"], o["pt"][0], o["pt"][1], d)
             if len(q["notes"]) > 1:
                 why += " +%d more" % (len(q["notes"]) - 1)
+        elif q.get("with"):
+            o = q["with"]; why = "UNMATCHED -> %s together with the one at (%.2f, %.2f)" % (
+                "corrected" if abs(o["left"]) < END_TOL else "left over", o["pt"][0], o["pt"][1])
         elif abs(q["todo"]) < END_TOL:
             why = "too small to matter"
         else:
@@ -1217,6 +1246,10 @@ def start_points(board, data):
 def run_pairs(board, data, oracle):
     print("== PROGRESSIVE SKEW TUNER ==")
     picked = start_points(board, data); results = []
+    old = len(_load_history(board))
+    if old:
+        print("NOTE: %d earlier tuning step(s) are still on this board, and their waves count as part of the routing.\n"
+              "      To start clean:  PARAMS = dict(ACTION=\"revert_all\")" % old)
     oracle.wall = Wall(board, data)
     if WALL_CHECK:
         for layer, (width, own) in sorted(oracle.wall.need.items()):
@@ -1469,6 +1502,8 @@ def run(board=None, apply=None, **overrides):
         apply = APPLY
     if ACTION == "revert":
         return revert(board)
+    if ACTION == "revert_all":
+        return revert(board, 10 ** 6)
     if ACTION == "history":
         return history(board)
     data = read_board(board)
