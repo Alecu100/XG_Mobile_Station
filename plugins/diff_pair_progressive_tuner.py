@@ -10,6 +10,9 @@ Works in passes, largest shape first:
 Snakes sit on the side facing away from the partner. Both traces are thickened to offset lost coupling:
 the partner widens as the snake swings away and narrows again as it comes back.
 
+The ground beside the pair (coplanar wall) is protected: a wave that would squeeze a filled GND zone below
+its minimum width is refused, so a smaller size or another place is used. Fill zones (B) before running.
+
 USAGE (PCB editor > Tools > Scripting Console): select one via or pad of each pair, or a
 whole footprint to tune every pair on it, then
     PARAMS = dict(APPLY=False)
@@ -70,6 +73,13 @@ PAD_CLEAR   = 0.20            # snake edge -> other nets' pads
 BUMP_GAP    = 0.15            # to another pair's snake placed in the same run
 CLR_MARGIN  = 0.005
 PARTNER_TOL = 0.005
+
+# coplanar ground wall (needs filled zones: press B first)
+WALL_CHECK  = True            # never let a wave thin the ground beside the pair below the zone's minimum width
+WALL_NET    = "GND"           # zones whose net name contains this count as the wall
+WALL_MIN    = None            # width to keep; None = the zone's own minimum width. Larger = sturdier wall
+WALL_GAP    = None            # trace-to-zone gap; None = from zone and netclass (set it if custom rules differ)
+WALL_MARGIN = 0.01
 COUPLED_MAX = 1.0             # farther apart than this = uncoupled; running skew is held until they rejoin
 PAD_ANCHOR  = True
 VERBOSE     = False           # list every wave with its coordinates
@@ -475,7 +485,7 @@ def partner_gap_loss(q0, q1, w, run, paired_path):
     return loss
 
 # ----------------------------------------------------------------------------- partner swell
-def swell(oracle, R, spans, side, skip):
+def swell(oracle, R, spans, side, skip, net=None, tracks=()):
     """One-sided widening of straight piece R that follows the waves in `spans` [(from, to, wave start,
     wave shape)], growing to `side` (away from the snake) so the pair gap is untouched. -> edges or None"""
     L = run_len(R); w0 = R["w"]
@@ -496,6 +506,10 @@ def swell(oracle, R, spans, side, skip):
                 break
             o = (w - w0) / 2
             sl = oracle.edge_ok(P(a, o), P(b, o), R["layer"], skip, w / 2, via_clear=PARTNER_VIA_CLEAR)
+            if oracle.wall is not None and oracle.wall.need.get(R["layer"]):      # keep the wall on this side too
+                c, d = P(m, 0.0), P(m, 1.0); ext = w - w0 / 2 + oracle.wall.clearance(net, R["layer"])
+                sl = min(sl, oracle.wall.slack(c, (d[0] - c[0], d[1] - c[1]), R["layer"], net, ext) + CLR_MARGIN,
+                         oracle.wall.neck(oracle, P(a, o), P(b, o), w, R["layer"], net, skip, tracks) + CLR_MARGIN)
             if sl >= CLR_MARGIN:
                 break
             w = max(w0, w + sl - CLR_MARGIN)
@@ -649,11 +663,189 @@ def host_runs(branch, net):
         r["locked"] = any(m["obj"].IsLocked() for m in r["members"])
     return runs
 
+# ----------------------------------------------------------------------------- coplanar ground wall
+class Wall:
+    """The filled ground beside the traces. A wave pushes that ground back by the zone clearance; if less
+    than the zone's minimum width were left, KiCad would drop the fill there and open the side wall."""
+    def __init__(self, board, data):
+        self.grid = collections.defaultdict(list); self.need = {}; self.clear = {}; self.added = []
+        self.unfilled = 0; self.hits = 0
+        self.grounds = set(n for n, nm in data["netname"].items() if WALL_NET.upper() in (nm or "").upper())
+        if not WALL_CHECK:
+            return
+        used = set(t["layer"] for t in data["segs"] + data["arcs"])
+        rule = to_mm(board.GetDesignSettings().m_MinClearance)
+        for t in data["segs"]:                             # netclass clearance per net, once
+            if t["net"] not in self.clear:
+                try:
+                    self.clear[t["net"]] = max(rule, to_mm(t["obj"].GetOwnClearance(t["layer"])))
+                except Exception:
+                    self.clear[t["net"]] = max(rule, CLEAR)
+        gaps = {}
+        for num, z in enumerate(board.Zones()):
+            if z.GetIsRuleArea() or WALL_NET.upper() not in (z.GetNetname() or "").upper():
+                continue
+            for layer in used:
+                if not z.IsOnLayer(layer):
+                    continue
+                if not z.HasFilledPolysForLayer(layer) or z.GetFilledPolysList(layer).OutlineCount() == 0:
+                    self.unfilled += 1; continue
+                polys = z.GetFilledPolysList(layer)
+                for i in range(polys.OutlineCount()):
+                    self._chain(polys.Outline(i), layer, num)
+                    for k in range(polys.HoleCount(i)):
+                        self._chain(polys.Hole(i, k), layer, num)
+                try:
+                    own = to_mm(z.GetLocalClearance() or 0)
+                except Exception:
+                    own = 0.0
+                width = to_mm(z.GetMinThickness()) if WALL_MIN is None else WALL_MIN
+                self.need[layer] = max(self.need.get(layer, (0.0, 0.0))[0], width), max(self.need.get(layer, (0.0, 0.0))[1], own)
+                gaps[layer] = max(gaps.get(layer, 0.0), to_mm(z.GetThermalReliefGap()))
+        for n, pd in enumerate(data["pads"]):              # ground pads are part of the wall, thermal gap included
+            if WALL_NET.upper() not in (pd["obj"].GetNetname() or "").upper():
+                continue
+            for layer, gap in gaps.items():
+                if pd["obj"].IsOnLayer(layer):
+                    ca, sa = math.cos(pd["ang"]), math.sin(pd["ang"]); hx, hy = pd["sx"] / 2 + gap + 0.02, pd["sy"] / 2 + gap + 0.02
+                    c = [(pd["cx"] + u * ca + v * sa, pd["cy"] - u * sa + v * ca) for u, v in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))]
+                    for a, b in zip(c, c[1:] + c[:1]):
+                        self._edge(a, b, layer, ("pad", n))
+
+    def _chain(self, line, layer, num):
+        q = [P2(line.CPoint(i)) for i in range(line.PointCount())]
+        for a, b in zip(q, q[1:] + q[:1]):
+            self._edge(a, b, layer, num)
+
+    def _edge(self, a, b, layer, num):
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 2.0))        # long edges: hash them in pieces
+        cs = set()
+        for i in range(n):
+            p = (a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n)
+            q = (a[0] + (b[0] - a[0]) * (i + 1) / n, a[1] + (b[1] - a[1]) * (i + 1) / n)
+            cs.update(cells(min(p[0], q[0]), min(p[1], q[1]), max(p[0], q[0]), max(p[1], q[1]), 0.02))
+        e = (a, b, num)
+        for c in cs:
+            self.grid[(layer,) + c].append(e)
+
+    def clearance(self, net, layer):
+        return max(self.clear.get(net, CLEAR), self.need[layer][1]) if WALL_GAP is None else WALL_GAP
+
+    def ground(self, p, d, layer, reach):
+        """First stretch of ground met going from p in direction d: (from, to), or None within reach."""
+        # Look a little farther than reach so that a stretch starting near its end is measured correctly.
+        far = reach + 0.6; q = (p[0] + d[0] * far, p[1] + d[1] * far); seen = set(); hits = collections.defaultdict(list)
+        for c in cells(min(p[0], q[0]), min(p[1], q[1]), max(p[0], q[0]), max(p[1], q[1]), 0.02):
+            for e in self.grid.get((layer,) + c, ()):
+                if id(e) in seen:
+                    continue
+                seen.add(id(e)); (ax, ay), (bx, by), num = e
+                sa = (ax - p[0]) * d[1] - (ay - p[1]) * d[0]; sb = (bx - p[0]) * d[1] - (by - p[1]) * d[0]
+                if (sa > 0) == (sb > 0):
+                    continue
+                f = sa / (sa - sb); t = (ax + (bx - ax) * f - p[0]) * d[0] + (ay + (by - ay) * f - p[1]) * d[1]
+                if 0 < t <= far:
+                    hits[num].append(t)
+        spans = []
+        for ts in hits.values():                           # the start point is trace copper, so it is outside
+            ts.sort(); ts += [far] if len(ts) % 2 else []
+            spans += list(zip(ts[::2], ts[1::2]))
+        spans.sort(); out = None
+        for a, b in spans:
+            if out is None:
+                if b - a > 1e-5:
+                    out = [a, b]
+            elif a <= out[1] + 1e-4:
+                out[1] = max(out[1], b)
+            else:
+                break
+        return out if out and out[0] <= reach else None
+
+    def slack(self, p, d, layer, net, ext):
+        """Spare wall width at one section once trace copper + clearance reaches `ext` from p."""
+        g = self.ground(p, d, layer, ext); need = self.need[layer][0] + WALL_MARGIN
+        if g is None or g[0] >= ext - 1e-6:                # no wall here, or the wave does not touch it
+            return 1e9
+        sl = g[1] - ext - need
+        if sl >= 0:                                        # waves already placed on the other side of this wall
+            q0 = (p[0] + d[0] * ext, p[1] + d[1] * ext); q1 = (q0[0] + d[0] * need, q0[1] + d[1] * need)
+            for a, b, w, ly, n2 in self.added:
+                if ly == layer and n2 != net and abs(a[0] - q0[0]) < 2 and abs(a[1] - q0[1]) < 2:
+                    sl = min(sl, seg_seg_dist(q0, q1, a, b) - w / 2 - self.clearance(n2, layer))
+        return sl
+
+    def neck(self, oracle, q0, q1, w, layer, net, skip, tracks):
+        """Spare width of the narrowest ground neck, in ANY direction, between this piece of copper and other
+        nets. Only necks that carry ground today count. Returns 1e9 when nothing is at risk."""
+        need, own = self.need[layer]; need += WALL_MARGIN; mine = self.clearance(net, layer); worst = 1e9; seen = set()
+        for c in cells(min(q0[0], q1[0]), min(q0[1], q1[1]), max(q0[0], q1[0]), max(q0[1], q1[1]), 0.9):
+            for kind, o in oracle.grid.get(c, ()):
+                if id(o) in seen:
+                    continue
+                seen.add(id(o))
+                if o["net"] in skip:
+                    continue
+                if kind == "pad":
+                    if not o["obj"].IsOnLayer(layer) or WALL_NET.upper() in (o["obj"].GetNetname() or "").upper():
+                        continue
+                    r = min(o["sx"], o["sy"]) / 2; h = (max(o["sx"], o["sy"]) / 2 - r); a = o["ang"] + (0 if o["sx"] >= o["sy"] else math.pi / 2)
+                    parts = [((o["cx"] - h * math.cos(a), o["cy"] + h * math.sin(a)), (o["cx"] + h * math.cos(a), o["cy"] - h * math.sin(a)))]
+                elif kind == "via":
+                    if o["net"] in self.grounds:
+                        continue
+                    parts = [(o["c"], o["c"])]             # zones keep the hole clearance from drills, too
+                    r = max(o["r"], o["hole"] - self.clearance(o["net"], layer))
+                else:
+                    if o["layer"] != layer or o["net"] in self.grounds:
+                        continue
+                    r = o["w"] / 2; parts = [(o["a"], o["b"])]
+                    if kind == "arc":
+                        g = o["arc"]; sg = 1.0 if g["ccw"] else -1.0; k = 6
+                        z = [(g["c"][0] + g["r"] * math.cos(g["s"] + sg * g["extent"] * i / k),
+                              g["c"][1] + g["r"] * math.sin(g["s"] + sg * g["extent"] * i / k)) for i in range(k + 1)]
+                        parts = list(zip(z, z[1:]))
+                gaps = mine + self.clearance(o["net"], layer)
+                for a, b in parts:
+                    left = seg_seg_dist(q0, q1, a, b) - w / 2 - r - gaps - need
+                    if left >= min(worst, 0.0):
+                        continue
+                    best = None                             # what is there today, from our own original trace?
+                    for t in tracks:
+                        if t["layer"] == layer:
+                            for x, y in ((a, _closest_point(a, t["a"], t["b"])), (b, _closest_point(b, t["a"], t["b"])),
+                                         (_closest_point(t["a"], a, b), t["a"]), (_closest_point(t["b"], a, b), t["b"])):
+                                d = math.hypot(x[0] - y[0], x[1] - y[1])
+                                if best is None or d < best[0]:
+                                    best = (d, x, y, t["w"])
+                    if best is None or best[0] < 1e-6:
+                        continue
+                    d, x, y, tw = best
+                    g = self.ground(y, ((x[0] - y[0]) / d, (x[1] - y[1]) / d), layer, d)
+                    if g and g[1] - g[0] > 0.01 and g[0] < d - r:
+                        worst = left
+        return worst
+
+def reach_profile(path, dx, clr):
+    """[(x, how far copper + clearance reaches outward)] along one wave."""
+    pts = []
+    for a, b, m, w in path:
+        for p, q in (((a, m), (m, b)) if m else ((a, b),)):
+            n = max(1, int(math.hypot(q[0] - p[0], q[1] - p[1]) / 0.02))
+            pts += [(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n, w / 2 + clr) for i in range(n + 1)]
+    out = []; x = -0.2
+    while x <= dx + 0.2:
+        e = max([o + math.sqrt(r * r - (px - x) ** 2) for px, o, r in pts if abs(px - x) < r] or [0.0])
+        if e > 0:
+            out.append((x, e))
+        x += 0.04
+    return out
+
 # ----------------------------------------------------------------------------- placing one wave
 class Pair:
     def __init__(self, data, oracle, nets):
         self.data, self.oracle, self.nets = data, oracle, nets
         self.skip = set(nets); self.runs = {n: [] for n in nets}; self.bad = set()
+        self.reaches = {}; self.wall_spots = []
         self.tracks = {n: [dict(a=t["a"], b=t["b"], w=t["w"], layer=t["layer"], id=id(t))
                            for src in ("seg_by_net", "arc_by_net") for t in data[src][n]] for n in nets}
 
@@ -684,6 +876,19 @@ class Pair:
                             seg_seg_dist(q0, q1, s["a"], s["b"]) < e[2] / 2 + s["w"] / 2 + SELF_GAP
                             for s in self.tracks[run["net"]] if s["id"] not in members and s["layer"] == run["layer"]))):
                     self.bad.add(key); return False
+        wall = self.oracle.wall
+        if wall.need.get(run["layer"]):
+            sk = (id(path), run["net"], run["layer"])
+            if sk not in self.reaches:
+                self.reaches[sk] = (path, reach_profile(path, dx, wall.clearance(run["net"], run["layer"])))
+            L = run_len(run); a = P(0.0); b = P(0.0, 1.0); d = (b[0] - a[0], b[1] - a[1])
+            for x, ext in self.reaches[sk][1]:
+                if 0.0 <= t + x <= L and wall.slack(P(t + x), d, run["layer"], run["net"], ext) < 0:
+                    self.bad.add(key); wall.hits += 1; self.wall_spots.append((mid, h)); return False
+            for e in edges:
+                for q0, q1 in _edge_check_segs(e):
+                    if wall.neck(self.oracle, q0, q1, e[2], run["layer"], run["net"], self.skip, self.tracks[run["net"]]) < 0:
+                        self.bad.add(key); wall.hits += 1; self.wall_spots.append((mid, h)); return False
         for r in self.runs[run["net"]]:                    # waves on two sections meeting at a corner
             if r is run or r["layer"] != run["layer"]:
                 continue
@@ -815,6 +1020,7 @@ def shift(rows, idx, pos, delta):
             row[2] += delta
 
 class _Clear:
+    wall = None
     def edge_ok(self, *a, **k):
         return 1e9
 
@@ -931,7 +1137,7 @@ def render(pair):
                         if min(y, b - a) - max(x, 0.0) > 0.03:
                             spans.append((max(x, 0.0), min(y, b - a), x, c["path"])); side = -1 if perp > 0 else 1
                     if spans:
-                        piece = swell(pair.oracle, R, spans, side, pair.skip)
+                        piece = swell(pair.oracle, R, spans, side, pair.skip, net, pair.tracks[net])
                         if piece:
                             touched = True; stats[0] += sum(y - x for x, y, _, _ in spans)
                 if piece:
@@ -1011,6 +1217,15 @@ def start_points(board, data):
 def run_pairs(board, data, oracle):
     print("== PROGRESSIVE SKEW TUNER ==")
     picked = start_points(board, data); results = []
+    oracle.wall = Wall(board, data)
+    if WALL_CHECK:
+        for layer, (width, own) in sorted(oracle.wall.need.items()):
+            print("ground wall on %s: keep at least %.3f mm of %s" % (board.GetLayerName(layer), width, WALL_NET))
+        if oracle.wall.unfilled:
+            print("WARNING: %d %s zone layer(s) are not filled, so their walls cannot be checked. Press B, then run again."
+                  % (oracle.wall.unfilled, WALL_NET))
+        elif not oracle.wall.need:
+            print("note: no filled %s zone beside the traces; ground-wall check has nothing to protect" % WALL_NET)
     if not picked:
         print("Nothing to tune. Select a via or pad of each differential pair, or a whole chip."); return results
     for key, (starts, where) in picked.items():
@@ -1058,7 +1273,8 @@ def run_pairs(board, data, oracle):
                   % (board.GetLayerName([p["layer"] for p in bp["path"] if p["kind"] != "jump"][0]), bp["length"],
                      before[0] * 1000, rows[-1][2] * 1000, before[1] * 1000, lasting(rows) * 1000))
         if abs(total[1]) > END_TOL + 1e-6:
-            print("     NOT fully matched: no room left for more waves (loosen clearances or lower MARGIN)")
+            print("     NOT fully matched: " + ("the only spots left would break the ground wall; make space or accept this skew"
+                  if pair.wall_spots else "no room left for more waves (loosen clearances or lower MARGIN)"))
         tally = collections.OrderedDict()
         for name, net, pt, cell, dist, reach in log:
             q = tally.setdefault((name, data["netname"][net].split("/")[-1]), []); q.append((dist, cell["h"]))
@@ -1069,6 +1285,10 @@ def run_pairs(board, data, oracle):
             for name, net, pt, cell, dist, reach in log:
                 print("       %-6s %-8s wave at (%.2f, %.2f) for mismatch at (%.2f, %.2f)"
                       % ((name, data["netname"][net].split("/")[-1]) + cell["mid"] + pt))
+        if pair.wall_spots:
+            hs = sorted(set(round(h, 2) for _, h in pair.wall_spots), reverse=True)
+            print("     ground wall: %d position(s) refused because the wall would become too thin (heights %s)"
+                  % (len(pair.wall_spots), ", ".join("%.2f" % h for h in hs)))
         out, stats = render(pair)
         if stats[1]:
             print("     partner thickened beside %.0f%% of the waves" % (100 * stats[0] / stats[1]) if THICKEN_MAX > 1.0
@@ -1080,6 +1300,7 @@ def run_pairs(board, data, oracle):
                     if e[3] in ("exc", "pexc"):
                         for q0, q1 in _edge_check_segs(e):
                             oracle.add_bump(q0, q1, e[2], p["layer"], net)
+                            oracle.wall.added.append((q0, q1, e[2], p["layer"], net))
     return results
 
 def _apply_overrides(overrides):
