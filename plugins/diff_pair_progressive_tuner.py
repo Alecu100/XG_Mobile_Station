@@ -7,6 +7,9 @@ each other (a right bend and a left bend, for example), across the whole net. On
 corrected, each as close as possible to where it arises, and a map shows what cancelled what.
 Each correction is made with as few and as large waves as fit nearby (up to H_MAX), then smaller ones, then
 farther away.
+Signals run slower on inner layers (stripline) than on outer ones (microstrip), so the two kinds are matched
+separately: skew made on the outer layers is cancelled or corrected on F.Cu / B.Cu, skew made on inner
+layers on inner layers (MATCH_LAYERS).
 Snakes sit on the side facing away from the partner. Both traces are thickened to offset lost coupling:
 the partner widens as the snake swings away and narrows again as it comes back.
 
@@ -42,6 +45,8 @@ RETIMER_REF   = "U1"          # start here when tracks, not vias, are selected
 # what to correct
 CANCEL_WITHIN = 1000.0        # opposite skew steps closer than this along the route cancel each other and are
                               #   left alone. 1000 = always; e.g. 5.0 also fixes bends whose match is >5 mm away
+MATCH_LAYERS = "kind"         # "kind" = outer layers together, inner layers together, each group matched on its own
+                              #   "each" = every layer on its own | "all" = only the total length
 MIN_FIX     = 0.03            # smaller leftovers are added to the nearest bigger one
 END_TOL     = 0.010           # skew allowed to remain
 LASTING     = 3.0             # reporting only: skew counts as "lasting" when it persists this far
@@ -538,6 +543,31 @@ def swell(oracle, R, spans, side, skip, net=None, tracks=()):
     edges = [e[:4] for e in edges]
     return edges
 
+# ----------------------------------------------------------------------------- layer groups
+def group_of(layer):
+    """Layers with the same group may cancel or correct each other's skew."""
+    if MATCH_LAYERS == "all":
+        return "all layers"
+    if MATCH_LAYERS == "each":
+        return pcbnew.GetBoard().GetLayerName(layer) if pcbnew.GetBoard() else "layer %d" % layer
+    return "outer layers" if layer in (pcbnew.F_Cu, pcbnew.B_Cu) else "inner layers"
+
+def sections(path):
+    """[(group, position where it ends)] along a path. The change sits at the centre of the via."""
+    out = []; jumps = []
+    for p in path:
+        if p["kind"] == "jump":
+            jumps.append(p); continue
+        g = group_of(p["layer"])
+        if not out:
+            out.append([g, 0.0])
+        elif out[-1][0] != g:
+            out[-1][1] = jumps[0]["s"] + jumps[0]["len"] if jumps else p["s"]
+            out.append([g, 0.0])
+        jumps = []
+    out[-1][1] = path[-1]["s"] + path[-1]["len"]
+    return [tuple(x) for x in out]
+
 # ----------------------------------------------------------------------------- walking the net
 def net_graph(data, net):
     """Graph of a net: track ends joined by copper, plus via centres and pad centres."""
@@ -627,7 +657,7 @@ def flatten(path, step):
 
 def skew_profile(bp, bn):
     """Running skew along the pair: rows [s on P, t on N, s - t, point], P and N matched side by side."""
-    A = flatten(bp["path"], 0.05); B = flatten(bn["path"], 0.05); rows = [[0.0, 0.0, 0.0, A[0][1]]]
+    A = flatten(bp["path"], 0.05); B = flatten(bn["path"], 0.05); rows = [[0.0, 0.0, 0.0, A[0][1], A[0][2]]]
     j = 0; t = 0.0; r = 0.0
     for s, p, layer in A:
         best = None; i = j
@@ -644,8 +674,8 @@ def skew_profile(bp, bn):
             i += 1
         if best and best[0] <= COUPLED_MAX:
             t = max(t, best[1]); j = best[2]; r = s - t
-        rows.append([s, min(bn["length"], max(0.0, s - r)), r, p])
-    rows.append([bp["length"], bn["length"], bp["length"] - bn["length"], A[-1][1]])
+        rows.append([s, min(bn["length"], max(0.0, s - r)), r, p, layer])
+    rows.append([bp["length"], bn["length"], bp["length"] - bn["length"], A[-1][1], A[-1][2]])
     return rows
 
 def host_runs(branch, net):
@@ -949,44 +979,60 @@ def turn_name(rows, i, j):
     d = (heading(j, 0, len(rows) - 2) - heading(i - 4, 0, len(rows) - 2) + 180.0) % 360.0 - 180.0
     return "%.0f deg %s bend" % (abs(d), "right" if d > 0 else "left") if abs(d) > 8.0 else "jog / meander"
 
-def skew_steps(rows, branch, start_name, end_name):
-    """Break the running skew into its causes: signed steps between stretches where it stays constant."""
-    flat = []; i = 0; n = len(rows) - 1                   # last row is the end-to-end total
-    while i < n:
-        j = i
-        while j + 1 < n and abs(rows[j + 1][2] - rows[i][2]) <= 0.004:
-            j += 1
-        if rows[j][0] - rows[i][0] >= 0.3:
-            if flat and abs(flat[-1][2] - rows[i][2]) <= 0.004:
-                flat[-1][1] = j
-            else:
-                flat.append([i, j, rows[(i + j) // 2][2]])
-            i = j + 1
-        else:
-            i += 1
-    out = []
-    def step(amount, row, name):
+def skew_steps(rows, branch, start_name, end_name, cuts=()):
+    """Break the running skew into its causes: signed steps between stretches where it stays constant.
+    cuts: [(group, skew at the end of that section)] when the route changes layer group; every section is
+    then read on its own, so the steps of a group add up to exactly the skew made on its layers."""
+    n = len(rows) - 1; out = []                           # last row is the end-to-end total
+    def step(amount, row, name, group):
         if abs(amount) > 0.0005:
             out.append(dict(amt=amount, left=amount, row=row, s=rows[row][0], pt=rows[row][3], name=name,
-                            branch=branch, notes=[]))
-    if not flat:
-        step(rows[-1][2], n // 2, "whole route"); return out
-    step(flat[0][2], flat[0][0], start_name)
-    for a, b in zip(flat, flat[1:]):
-        step(b[2] - a[2], (a[1] + b[0]) // 2, turn_name(rows, a[1], b[0]))
-    step(rows[-1][2] - flat[-1][2], flat[-1][1], end_name)
+                            branch=branch, notes=[], group=group))
+    def section(i, stop, base, final, first, last, group):
+        flat = []; begin = i
+        while i < stop:
+            j = i
+            while j + 1 < stop and abs(rows[j + 1][2] - rows[i][2]) <= 0.004:
+                j += 1
+            if rows[j][0] - rows[i][0] >= 0.3:
+                if flat and abs(flat[-1][2] - rows[i][2]) <= 0.004:
+                    flat[-1][1] = j
+                else:
+                    flat.append([i, j, rows[(i + j) // 2][2]])
+                i = j + 1
+            else:
+                i += 1
+        if not flat:
+            step(final - base, (begin + stop) // 2, "whole route" if len(cuts) < 2 else "short section", group); return
+        step(flat[0][2] - base, flat[0][0], first, group)
+        for a, b in zip(flat, flat[1:]):
+            step(b[2] - a[2], (a[1] + b[0]) // 2, turn_name(rows, a[1], b[0]), group)
+        step(final - flat[-1][2], flat[-1][1], last, group)
+    if len(cuts) < 2:
+        section(0, n, 0.0, rows[-1][2], start_name, end_name, cuts[0][0] if cuts else group_of(rows[0][4]))
+        return out
+    i = 0; base = 0.0
+    for k, (group, r) in enumerate(cuts):
+        stop = i
+        while stop < n and group_of(rows[stop][4]) == group:
+            stop += 1
+        if k == len(cuts) - 1:
+            stop = n
+        section(i, max(stop, i + 1), base, r, start_name if k == 0 else "via fan-out", end_name if k == len(cuts) - 1
+                else "via fan-out", group)
+        i = min(stop, n - 1); base = r
     return out
 
 def apart(a, b):
     return abs(a["s"] - b["s"]) if a["branch"] == b["branch"] else a["s"] + b["s"]
 
-def cancel(steps, within, note=True):
-    """Let opposite steps cancel, closest pairs first."""
+def cancel(steps, within, note=True, mixed=False):
+    """Let opposite steps cancel, closest pairs first; only inside one layer group unless mixed."""
     while True:
         best = None
         for i, a in enumerate(steps):
             for b in steps[i + 1:]:
-                if a["left"] * b["left"] < 0 and min(abs(a["left"]), abs(b["left"])) > 1e-6:
+                if (mixed or a["group"] == b["group"]) and a["left"] * b["left"] < 0 and min(abs(a["left"]), abs(b["left"])) > 1e-6:
                     d = apart(a, b)
                     if d <= within and (best is None or d < best[0]):
                         best = (d, a, b)
@@ -994,6 +1040,8 @@ def cancel(steps, within, note=True):
             return
         d, a, b = best; m = min(abs(a["left"]), abs(b["left"]))
         for x, y in ((a, b), (b, a)):
+            if a["group"] != b["group"]:                    # settled only in total; each group keeps its part
+                x["kept"] = x.get("kept", 0.0) + math.copysign(m, x["left"])
             x["left"] -= math.copysign(m, x["left"])
             if note and m > 0.002:
                 x["notes"].append((m, y, d))
@@ -1003,7 +1051,8 @@ def fold_small(steps):
     big = [q for q in steps if abs(q["left"]) >= MIN_FIX]
     for q in steps:
         if 0 < abs(q["left"]) < MIN_FIX:
-            others = big or [o for o in steps if o is not q and abs(o["left"]) >= abs(q["left"])]
+            others = ([o for o in big if o["group"] == q["group"]] or
+                      [o for o in steps if o is not q and o["group"] == q["group"] and abs(o["left"]) >= abs(q["left"])])
             if others:
                 o = min(others, key=lambda o: apart(o, q)); o["left"] += q["left"]; q["left"] = 0.0
 
@@ -1046,7 +1095,7 @@ def combine(steps):
     for br in set(q["branch"] for q in steps):
         group = []
         for q in sorted((q for q in steps if q["branch"] == br and abs(q["left"]) >= MIN_FIX), key=lambda q: q["s"]) + [None]:
-            if q and group and q["left"] * group[0]["left"] > 0 and q["s"] - group[0]["s"] <= COMBINE:
+            if q and group and q["group"] == group[0]["group"] and q["left"] * group[0]["left"] > 0 and q["s"] - group[0]["s"] <= COMBINE:
                 group.append(q); continue
             if len(group) > 1:
                 mid = sum(abs(x["left"]) * x["s"] for x in group) / sum(abs(x["left"]) for x in group)
@@ -1058,6 +1107,12 @@ def combine(steps):
 
 def size_name(h):
     return "large" if h >= 0.25 else "medium" if h >= 0.15 else "small" if h >= 0.10 else "tiny"
+
+def group_totals(steps, what="amt"):
+    out = {}
+    for q in steps:
+        out[q["group"]] = out.get(q["group"], 0.0) + q[what]
+    return out
 
 def tune_net(pair, routes, log):
     """Correct only the skew that no other feature of the same net pair cancels.
@@ -1071,14 +1126,25 @@ def tune_net(pair, routes, log):
         return steps
     before = (sum(r["rows"][-1][2] for r in routes), max(lasting(r["rows"]) for r in routes))
     combine(steps)
-    lengths = collections.Counter()                         # the pair's real routing width, not a wide pad stub
+    lengths = {}                                            # the pair's real routing width, not a wide pad stub
     for run in all_runs:
-        lengths[round(run["w"], 4)] += run_len(run)
-    w0 = lengths.most_common(1)[0][0]; first = len(log); saved = [[list(x) for x in r["rows"]] for r in routes]
-    for far, reach in enumerate(REACH):
+        run["group"] = "all layers" if routes[0].get("single") else group_of(run["layer"])
+        lengths.setdefault(run["group"], collections.Counter())[round(run["w"], 4)] += run_len(run)
+    width = {g: c.most_common(1)[0][0] for g, c in lengths.items()}
+    made = group_totals(steps); first = len(log); saved = [[list(x) for x in r["rows"]] for r in routes]
+    rounds = [(far, reach, False) for far, reach in enumerate(REACH)]
+    if len(width) > 1:                                      # last resort: a wave in the other layer group
+        rounds.append((1, 1e9, True))
+    for far, reach, mixed in rounds:
+        if mixed and all(abs(v) < END_TOL for v in group_totals(steps, "left").values()):
+            break
         if far:                                             # a distant wave only helps the total
-            cancel(steps, 1e9, False); fold_small(steps)
+            cancel(steps, 1e9, False, mixed); fold_small(steps)
         for q in steps:
+            use = [g for g in width if g != q["group"]] if mixed else [q["group"]]
+            if not use or use[0] not in width:
+                continue
+            w0 = width[use[0]]
             way = 1.0 if q["left"] > 0 else -1.0
             while way * q["left"] >= END_TOL:               # an overshoot is never 'fixed' on the opposite trace
                 need = abs(q["left"]); sign = way; cell = None
@@ -1093,7 +1159,7 @@ def tune_net(pair, routes, log):
                         break
                     for b in order:
                         at = routes[b]["rows"][q["row"]][idx] if b == q["branch"] else 0.0
-                        cell = pair.add(net, [r for r in routes[b][key] if abs(r["w"] - w0) < 5e-4], at, h, flat, reach)
+                        cell = pair.add(net, [r for r in routes[b][key] if r["group"] in use and abs(r["w"] - w0) < 5e-4], at, h, flat, reach)
                         if cell:
                             break
                     if cell:
@@ -1103,10 +1169,12 @@ def tune_net(pair, routes, log):
                 delta = -sign * (cell["gain"] - partner_extra(h, w0, flat)); q["left"] += delta
                 if abs(q["left"]) < 1e-3:
                     q["left"] = 0.0
+                if mixed:
+                    q["moved"] = q.get("moved", 0.0) + delta
                 shift(routes[b]["rows"], idx, cell["pos"], delta)
                 log.append((size_name(h), net, q["pt"], cell, abs(cell["pos"] - at) + (0.0 if b == q["branch"] else q["s"]), reach))
     after = max(lasting(r["rows"]) for r in routes)
-    if len(log) > first and abs(before[0]) <= END_TOL and after > 0.8 * before[1]:
+    if len(log) > first and all(abs(v) <= END_TOL for v in made.values()) and after > 0.8 * before[1]:
         for entry in log[first:]:                           # total was fine and nothing got better: undo
             for run in all_runs:
                 run["cells"] = [c for c in run["cells"] if c is not entry[3]]
@@ -1136,7 +1204,8 @@ def print_map(steps, names):
             why = "too small to matter"
         else:
             part = "UNMATCHED" if not q["notes"] else "%+.0f um UNMATCHED" % (q["todo"] * 1000)
-            why = part + (" -> corrected" if abs(q["left"]) < END_TOL else " -> NO ROOM, %+.0f um left" % (q["left"] * 1000))
+            why = part + (" -> corrected on the other layer group, no room here" if q.get("moved") and abs(q["left"]) < END_TOL else
+                          " -> corrected" if abs(q["left"]) < END_TOL else " -> NO ROOM, %+.0f um left" % (q["left"] * 1000))
         print("     %-22s %-18s %+5.0f um  %s" % (q["name"], where, q["amt"] * 1000, why))
 
 # ----------------------------------------------------------------------------- output geometry
@@ -1270,7 +1339,7 @@ def run_pairs(board, data, oracle):
         start_tag = "start (%s)" % where.split(" at ")[0]
         if not br[0] or not br[1]:
             print("  no routed track leaves this start point, skipped"); continue
-        pair = Pair(data, oracle, key); log = []; left = list(br[1]); routes = []
+        pair = Pair(data, oracle, key); log = []; left = list(br[1]); routes = []; single = False
         for bp in br[0]:
             la = [p["layer"] for p in bp["path"] if p["kind"] != "jump"][0]
             endp = [p for p in bp["path"] if p["kind"] != "jump"][-1]["b"]
@@ -1285,21 +1354,70 @@ def run_pairs(board, data, oracle):
             left.remove(bn)
             rp, rn = host_runs(bp, key[0]), host_runs(bn, key[1])
             pair.runs[key[0]] += rp; pair.runs[key[1]] += rn
+            sp, sn = sections(bp["path"]), sections(bn["path"])
+            if [x[0] for x in sp] == [x[0] for x in sn]:
+                cuts = [(x[0], x[1] - y[1]) for x, y in zip(sp, sn)]
+            else:
+                cuts = [("all layers", bp["length"] - bn["length"])]
+                single = True
             rows = skew_profile(bp, bn); k = len(routes); end = bp["end"]; tag = "end of trace"
             if end[0] == "pad":
                 pd = data["pads"][end[1]]; tag = "pads at %s.%s" % (pd["fpobj"].GetReference(), pd["obj"].GetNumber())
             routes.append(dict(bp=bp, bn=bn, rp=rp, rn=rn, rows=rows, before=(rows[-1][2], lasting(rows)),
-                               steps=skew_steps(rows, k, start_tag, tag)))
+                               steps=skew_steps(rows, k, start_tag, tag, cuts)))
         if not routes:
             continue
+        if single:
+            print("  %s and %s do not use the same layers in the same order: only the total length is matched" % tuple(names))
+            for r in routes:
+                r["single"] = True
+                for q in r["steps"]:
+                    q["group"] = "all layers"
         if len(routes) == 2:                                # read the net from one end to the other
             for q in routes[0]["steps"]:
                 q["name"] = q["name"] if "bend" not in q["name"] else (
                     q["name"].replace("left", "right") if "left" in q["name"] else q["name"].replace("right", "left"))
             routes[0]["steps"].reverse()
-        steps = tune_net(pair, routes, log); print_map(steps, names)
+        first_rows = [[list(x) for x in r["rows"]] for r in routes]
+        fresh = lambda: [[dict(q, notes=[]) for q in r["steps"]] for r in routes]
+        first_steps = fresh()
+        steps = tune_net(pair, routes, log)
+        gap = abs(sum(r["rows"][-1][2] for r in routes))
+        if gap > END_TOL and len(group_totals(steps)) > 1:  # blocked: matching each group cost the total match
+            runs = [x for n in key for x in pair.runs[n]]; kept = [x["cells"] for x in runs]
+            kept_rows = [r["rows"] for r in routes]; kept_log = list(log)
+            for x in runs:
+                x["cells"] = []
+            del log[:]
+            for r, rows, st in zip(routes, first_rows, first_steps):
+                r["rows"], r["steps"], r["single"] = rows, st, True
+                for q in st:
+                    q["true"] = q["group"]; q["group"] = "all layers"
+            again = tune_net(pair, routes, log)
+            if abs(sum(r["rows"][-1][2] for r in routes)) < gap - 1e-4:
+                steps = again
+                print("  not enough room to match outer and inner layers separately: only the total length is matched")
+            else:
+                for x, c in zip(runs, kept):
+                    x["cells"] = c
+                for r, rows in zip(routes, kept_rows):
+                    r["rows"] = rows
+                log[:] = kept_log
+        print_map(steps, names)
         total = [sum(r["before"][0] for r in routes), sum(r["rows"][-1][2] for r in routes)]
         print("  TOTAL %s - %s: %+.0f -> %+.0f um" % (names[0], names[1], total[0] * 1000, total[1] * 1000))
+        made, rest = group_totals(steps), group_totals(steps, "left")
+        for q in steps:
+            rest[q["group"]] += q.get("kept", 0.0)
+        for q in steps:                                     # waves put in the other group count there
+            if q.get("moved"):
+                rest[q["group"]] -= q["moved"]
+                o = [g for g in rest if g != q["group"]]
+                if o:
+                    rest[o[0]] += q["moved"]
+        if len(made) > 1:
+            for g in sorted(made):
+                print("     on the %-13s %+.0f -> %+.0f um" % (g + ":", made[g] * 1000, rest[g] * 1000))
         for r in routes:
             bp, rows, before = r["bp"], r["rows"], r["before"]
             print("  %s, %.1f mm: end skew %+.0f -> %+.0f um | worst lasting skew on the way %.0f -> %.0f um"
@@ -1453,31 +1571,61 @@ def _make_track(board, d):
     return t
 
 def revert(board=None, steps=1):
-    """Undo the last apply(es): delete the tracks it added, restore the ones it replaced."""
+    """Undo the last apply(es), net by net: a net is only restored when every track that step added is
+    still on the board. Anything else (already undone with Ctrl+Z, edited, ...) is left alone."""
     if board is None:
         board = pcbnew.GetBoard()
     hist = _load_history(board)
     if not hist:
         print("No skew-tune history to revert.")
         return []
-    n = min(steps, len(hist)); missing = 0
-    tracks = list(board.GetTracks())          # snapshot once (repeated GetTracks can choke swig)
+    n = min(steps, len(hist)); done = 0; skipped = []
+    by_net = {}
+    for t in list(board.GetTracks()):
+        if not isinstance(t, pcbnew.PCB_VIA):
+            by_net.setdefault(t.GetNetname(), []).append((t, _track_data(t)))
+
+    def same(a, b):
+        if a["kind"] != b["kind"] or a["layer"] != b["layer"] or abs(a["width"] - b["width"]) > 500:
+            return False
+        near = lambda p, q: abs(p[0] - q[0]) <= 2000 and abs(p[1] - q[1]) <= 2000
+        if not ((near(a["start"], b["start"]) and near(a["end"], b["end"])) or
+                (near(a["start"], b["end"]) and near(a["end"], b["start"]))):
+            return False
+        return a["kind"] != "arc" or near(a["mid"], b["mid"])
+
     for _ in range(n):
         entry = hist.pop()
-        for d in entry.get("added", []):
-            t = _find_track(tracks, d)
-            if t is not None:
+        nets = {}
+        for key in ("added", "removed"):
+            for d in entry.get(key, []):
+                nets.setdefault(d["net"], {"added": [], "removed": []})[key].append(d)
+        for net, e in nets.items():
+            have = list(by_net.get(net, [])); gone = []
+            for d in e["added"]:
+                k = next((i for i, (_, h) in enumerate(have) if same(h, d)), None)
+                if k is None:
+                    gone = None
+                    break
+                gone.append(have.pop(k))
+            if gone is None:
+                skipped.append("step %d: %s" % (len(hist) + 1, net))
+                continue
+            for t, _ in gone:
                 try: t.ClearSelected()
                 except Exception: pass
                 board.Remove(t)
-            else:
-                missing += 1
-        for d in entry.get("removed", []):
-            board.Add(_make_track(board, d))
+            for d in e["removed"]:
+                if not any(same(h, d) for _, h in have):
+                    t = _make_track(board, d)
+                    board.Add(t); have.append((t, _track_data(t)))     # later steps must see it
+            by_net[net] = have; done += 1
     _save_history(board, hist)
     _refresh(board)
-    print("Reverted %d step(s)%s; %d left. Review, then save (Ctrl+S)."
-          % (n, (" (%d added track(s) not found)" % missing) if missing else "", len(hist)))
+    print("Reverted %d step(s), %d net change(s) undone; %d step(s) left. Review, then save (Ctrl+S)."
+          % (n, done, len(hist)))
+    if skipped:
+        print("LEFT ALONE, no longer match the board (undone or edited since): " + "; ".join(skipped))
     return hist
 
 def history(board=None):
