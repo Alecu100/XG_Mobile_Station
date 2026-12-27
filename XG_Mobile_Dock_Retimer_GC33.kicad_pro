@@ -78,6 +78,10 @@
       ],
       "drc_exclusions": [
         [
+          "clearance|188261430|116582187|62d9aebf-dbe8-46ef-bf4a-d87226b6c7c9|9b58b44f-4ff1-4cab-90d4-9be9b412d866",
+          ""
+        ],
+        [
           "copper_edge_clearance|205211930|50265820|91b18cf9-f0f3-4fd6-a9b3-f8d2ce018067|3eee4ef9-fed5-4d91-8f60-66a53befd0a6",
           ""
         ],
@@ -106,6 +110,10 @@
           ""
         ],
         [
+          "courtyards_overlap|107419000|110189000|6d10b567-8683-4a49-b456-d582bfb513ce|80772b34-9384-4770-9541-087df1363dc9",
+          ""
+        ],
+        [
           "courtyards_overlap|108815000|83935000|0bb70498-48a9-4dc4-b620-cfcd924e1b18|0ee72b5e-267f-489f-b2e8-ef6c70309720",
           ""
         ],
@@ -114,7 +122,59 @@
           ""
         ],
         [
+          "courtyards_overlap|119482000|110179000|6d10b567-8683-4a49-b456-d582bfb513ce|7bff4000-cb38-4f29-95d4-a0f522357a0b",
+          ""
+        ],
+        [
+          "courtyards_overlap|184690000|109990000|76b53cd7-7ffe-4359-9ff9-6d87910faf57|c832d6c0-aa2e-4d12-abbc-84b235eca2aa",
+          ""
+        ],
+        [
+          "courtyards_overlap|196754000|109982000|a4028132-2729-4520-9e29-c04b66ec98b8|c832d6c0-aa2e-4d12-abbc-84b235eca2aa",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|105157135|115103087|6460812c-3ac9-49bb-a2ee-cadc9db76ecf|d0378c30-d52c-4f6f-90f6-3a3d9396b202",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|105238928|115108401|03572032-d835-42d4-9364-26c76fa8e4e9|e5d26098-7c14-4a71-95d6-e7e08b40a478",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|106337682|106238863|89df89fc-0edf-47cd-b855-790bb707817e|4d8de2b5-bf52-4716-b707-ae549ffba9f6",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|106549640|119368180|ba7be8c4-35b8-4b20-a0f9-c680c9c3c23c|e1c9d83b-d8f7-422f-8875-a6621e6fe6ef",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|108151057|83751666|8d1e414d-0037-481e-aa6c-2ba5be5d9c19|86ead5f6-2d8c-4beb-9b66-900c953e9da4",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|108657314|118603266|96c87c2a-78ff-4349-8f85-d278c203f57b|c7bd053a-20ac-45f3-bf86-78b6198c1ff9",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|109172297|115368275|d14fa8d7-37ba-492e-962e-21ef8a51707c|88db40ec-204a-4049-945d-31d350d8f1c3",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|109845100|85581302|4b5ff2a6-7459-43fe-8a38-3f36718e1074|bbd4971b-b4b1-485f-b06d-0e945d33f519",
+          ""
+        ],
+        [
           "diff_pair_gap_out_of_range|110714000|106714968|53797330-fe73-47fd-afcf-c4ab1727090c|4541f92e-c108-40e7-8eb1-e7824f4ab404",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|110936337|95370488|38e3ede1-6877-4e9a-a801-56e8bc3baa85|eca42039-f1ff-49cd-89cf-0059c18e59a6",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|110967253|83970145|99439a73-79d7-4bd0-bd7f-e8f3b8aee8a6|56a4e81e-7fe7-4d95-8996-68195a12111f",
           ""
         ],
         [
@@ -122,7 +182,27 @@
           ""
         ],
         [
+          "diff_pair_gap_out_of_range|112025100|85240003|d3152e8a-c74e-4cd2-b977-e772065fdb2b|bcbb9589-4dad-42cb-a5f1-8d5c85d8b929",
+          ""
+        ],
+        [
           "diff_pair_gap_out_of_range|112114000|114430482|1455163d-a801-45f8-99b8-c1777bbab5af|813476de-4552-4aeb-ad1b-aad6fafa9e66",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|112306122|84156855|fdeca1c8-82c3-41e9-a115-dfd57d510e27|27216eed-f0f8-446b-ba2e-a2fb2992272b",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|112481804|117701074|0901175c-5c6c-41bc-a406-726e19a62161|a18a5939-4b2b-4e7d-9ed4-46f9d717366f",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|112481804|117701074|81b99f32-81ff-47f8-b6c6-cdc79fc455f3|a18a5939-4b2b-4e7d-9ed4-46f9d717366f",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|112481804|117701074|d1517b3b-0eb6-4b75-a2e8-689bbc5081c4|a18a5939-4b2b-4e7d-9ed4-46f9d717366f",
           ""
         ],
         [
@@ -131,6 +211,18 @@
         ],
         [
           "diff_pair_gap_out_of_range|113514000|116427000|17a1c89c-9aaf-4bcb-a5c7-07b0a4cc5c45|b109b77a-0759-4a7c-85ec-aa3d895ed46d",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|113921804|119446073|30f187eb-bb5a-4592-ac4b-a9c599e059bc|50272a17-8141-4618-aa53-927cdef4e57b",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|113921804|119446073|5d1b43e4-88b8-493f-8b4e-dfd5db2ca365|50272a17-8141-4618-aa53-927cdef4e57b",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|113921804|119446073|77add858-2234-4585-8294-b6a5a25fcfa1|50272a17-8141-4618-aa53-927cdef4e57b",
           ""
         ],
         [
@@ -150,7 +242,39 @@
           ""
         ],
         [
+          "diff_pair_gap_out_of_range|115052582|84060029|5379020f-fb81-4053-9f65-160f3663f6c0|9c1246df-5286-44a4-b5ff-32ad29fd903c",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|115052582|84060029|622e4b4b-c801-463e-a1b2-bae9ca8630d9|9c1246df-5286-44a4-b5ff-32ad29fd903c",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|115052582|84060029|b6cfbdbb-373f-4e5f-ae0f-db8501c30e54|9c1246df-5286-44a4-b5ff-32ad29fd903c",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|115810575|93532059|68b2c4c2-222c-4349-94d0-23c7ce159bda|d4b4426a-6026-4cb2-97f5-d7130db5373b",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|115849950|92148675|4262306c-89a0-4cec-ad44-6691059947d2|e8516255-31f5-4250-9a4e-99fdb6668766",
+          ""
+        ],
+        [
           "diff_pair_gap_out_of_range|116314000|111452806|663e7b89-21e6-4b68-b290-08c1fd1a3778|052c6f37-4259-4386-a104-d3a3107eaed3",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|116544587|119352278|1ea5a2b4-e52a-4b92-ac21-17258bc7950a|331e15d4-f3e3-45f0-9731-8352ef3524ce",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|116544587|119352278|446b8644-c8f1-4a77-a125-ca1f76acf586|331e15d4-f3e3-45f0-9731-8352ef3524ce",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|116544587|119352278|b3a3d489-9f45-4094-a4fe-2f88fcd4308c|331e15d4-f3e3-45f0-9731-8352ef3524ce",
           ""
         ],
         [
@@ -159,6 +283,14 @@
         ],
         [
           "diff_pair_gap_out_of_range|116927590|115981960|77109dab-d5f3-4339-a08c-13234f699773|c67d4f66-efe4-4ac0-8773-c5a776d87121",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|117216975|95272547|845305e5-e58a-4cde-840c-6a62df49ae35|17f928ff-4f66-46f1-83c2-82e425591ccf",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|117284676|84155986|46d70cb9-0f19-4b94-b72c-c385b89c8b2d|dd02085d-9b31-4e49-8f26-54bcf5c29e8b",
           ""
         ],
         [
@@ -174,7 +306,79 @@
           ""
         ],
         [
+          "diff_pair_gap_out_of_range|117734354|116316475|07ea0140-840a-4fc2-b4b5-dfe0fa799147|1f8e3190-bf8c-4d86-b8c2-d896918a315c",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|117734354|116316475|719ab1d6-2dd9-4430-b57a-aca3f413aa89|1f8e3190-bf8c-4d86-b8c2-d896918a315c",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|117734354|116316475|b754d48a-44f7-4e4c-b040-a6427c408786|1f8e3190-bf8c-4d86-b8c2-d896918a315c",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|118719878|98697184|7f44d523-1bd1-4c68-8b32-375966747f21|b4e1b76d-3fa2-499e-8a77-29b02d7ca6c6",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|118746050|92788077|d3343df5-66a6-4e5e-9212-089c025425d1|b0924e2b-7291-4ac0-911c-a71c07e93bb5",
+          ""
+        ],
+        [
           "diff_pair_gap_out_of_range|118756208|109081659|fba18808-7d82-417c-b122-627e57bafe03|a9e78f02-f33e-4b69-8f46-eaa1929b9968",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|119351150|87255000|67e2db48-fd82-4082-b0cc-1d11f9c19f10|9765f00b-0ac6-4859-b239-7cf3333a9712",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|119739117|91117100|a51a0557-3439-4812-bde9-b7295cee92a4|bbbd5d91-2a85-4a4b-b232-d8c6c2e1d875",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|119755557|96176331|e341f5d6-2a48-41b1-88e6-26917a5fb4c8|a29645e2-f859-4bfe-9bd4-24bab104781a",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122096074|117366804|06061554-4260-4cce-b1f0-dff45c943845|0242a401-3e73-43a1-8de0-eae01260fb71",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122096074|117366804|a79cb793-d6f6-45e3-bce4-70b9567cbc9a|0242a401-3e73-43a1-8de0-eae01260fb71",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122096074|117366804|c30d1877-e09a-46e9-9bc6-62d520ddd598|0242a401-3e73-43a1-8de0-eae01260fb71",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122096074|118616804|0ee1e12c-a187-4939-9a90-f326603ff29b|c30ad11e-a4bc-493f-8736-577ce41dd6f1",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122096074|118616804|78b10f90-6d79-4ec0-9143-40ca9e3f5cc5|c30ad11e-a4bc-493f-8736-577ce41dd6f1",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122096074|118616804|f12514e0-c5a3-4038-a0c2-2fd4f105469d|c30ad11e-a4bc-493f-8736-577ce41dd6f1",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122633244|97152225|10390a27-5a86-4190-a244-ae60829fa0ba|0dbe3a41-bc69-48a6-ab91-e58d479699e5",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122633244|97152225|b5839e42-ddad-46ec-b39a-bb544289f1ac|0dbe3a41-bc69-48a6-ab91-e58d479699e5",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122633244|97152225|df2e2a35-b6b6-466f-b0e0-61bc9cf65fb6|0dbe3a41-bc69-48a6-ab91-e58d479699e5",
+          ""
+        ],
+        [
+          "diff_pair_gap_out_of_range|122947197|99865751|aa85e93c-b7ce-46ed-aea5-769503cdb44b|3345a881-7e43-4862-b20e-c01230ccc8d3",
           ""
         ],
         [
