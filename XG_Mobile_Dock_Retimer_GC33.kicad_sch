@@ -22491,6 +22491,12 @@
 		(uuid "43bce89d-0bbd-4054-9fa7-668025a10add")
 	)
 	(junction
+		(at 27.94 251.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "44013798-578e-4ee1-849d-c9645e7e8abf")
+	)
+	(junction
 		(at 252.73 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -22501,6 +22507,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "447490d6-a6b6-4985-91d0-b2163d6bb092")
+	)
+	(junction
+		(at 20.32 254)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "456fa43d-245b-4aff-b90f-49d5133ab3e3")
 	)
 	(junction
 		(at 504.19 39.37)
@@ -22917,6 +22929,12 @@
 		(uuid "5ccd719b-9042-4e46-9c3c-2c87764f8b0a")
 	)
 	(junction
+		(at 27.94 243.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5cdea8cc-cd21-4cc2-b725-be6ab3d203ec")
+	)
+	(junction
 		(at 356.87 500.38)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -23217,6 +23235,12 @@
 		(uuid "6b522b99-cba8-480b-965d-e402e99fd4fb")
 	)
 	(junction
+		(at 20.32 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6ba3a00e-f1c3-4cd1-a686-26d3c023dabc")
+	)
+	(junction
 		(at 387.35 508)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -23227,6 +23251,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6c02fcbe-1f4e-476a-8bf2-0886869e92ac")
+	)
+	(junction
+		(at 20.32 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6c318b65-3367-4df4-aa32-a0e01efa1dfc")
 	)
 	(junction
 		(at 334.01 154.94)
@@ -23257,6 +23287,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6dbc4ab9-b72a-4bf6-bef8-b7eb7e4c4b0d")
+	)
+	(junction
+		(at 20.32 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6dcfd709-80ad-4ed1-8a54-2a92d55c8115")
 	)
 	(junction
 		(at 412.75 298.45)
@@ -24255,6 +24291,12 @@
 		(uuid "a810437d-1313-4bad-9bc8-f410a595802d")
 	)
 	(junction
+		(at 27.94 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a813a861-c48d-484a-b339-6468a7835ad4")
+	)
+	(junction
 		(at 379.73 160.02)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -24331,6 +24373,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "acdfcbbb-f63b-4299-9621-7641e44a1051")
+	)
+	(junction
+		(at 20.32 243.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "acfbd5ee-abb2-4ba9-bef9-2b3497466a32")
 	)
 	(junction
 		(at 500.38 34.29)
@@ -24777,6 +24825,12 @@
 		(uuid "c9fe8628-a009-46f7-b39e-f58198194e31")
 	)
 	(junction
+		(at 27.94 246.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ca3498ac-1de6-4229-af98-7ea17279142e")
+	)
+	(junction
 		(at 511.81 328.93)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -25219,6 +25273,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e37d0a24-7ba3-49ec-8122-48066057a258")
+	)
+	(junction
+		(at 20.32 251.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e38a44d3-106d-457c-a6f3-20b3bbe1b36a")
 	)
 	(junction
 		(at 176.53 173.99)
@@ -25699,6 +25759,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f97ea0b8-1218-4e79-afa8-65d2ba57b781")
+	)
+	(junction
+		(at 27.94 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f9da4bc5-59d6-41ca-bd05-b8355c2abbd9")
 	)
 	(junction
 		(at 514.35 107.95)
@@ -31192,6 +31258,16 @@
 	)
 	(wire
 		(pts
+			(xy 27.94 241.3) (xy 27.94 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6648fb6c-0e25-4245-8a3c-ea34b1ffbac1")
+	)
+	(wire
+		(pts
 			(xy 290.83 510.54) (xy 308.61 510.54)
 		)
 		(stroke
@@ -31549,6 +31625,16 @@
 			(type default)
 		)
 		(uuid "6d439ae5-8241-4978-b294-b91ce750cf84")
+	)
+	(wire
+		(pts
+			(xy 27.94 251.46) (xy 27.94 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d4c9d93-e2d9-46d2-812f-e2d4917db0c7")
 	)
 	(wire
 		(pts
@@ -33222,6 +33308,16 @@
 	)
 	(wire
 		(pts
+			(xy 20.32 251.46) (xy 20.32 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f1f9dba-a444-42ef-9c8c-b8e36e953312")
+	)
+	(wire
+		(pts
 			(xy 204.47 2.54) (xy 218.44 2.54)
 		)
 		(stroke
@@ -33269,6 +33365,16 @@
 			(type default)
 		)
 		(uuid "90bb3574-5caa-4f0c-9953-0a68b866c231")
+	)
+	(wire
+		(pts
+			(xy 27.94 238.76) (xy 27.94 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90df7dda-f81d-4fba-8c59-6c4bd2d7f0ef")
 	)
 	(wire
 		(pts
@@ -33489,6 +33595,16 @@
 			(type default)
 		)
 		(uuid "9670929b-d085-488c-8679-dd396aef6d74")
+	)
+	(wire
+		(pts
+			(xy 20.32 243.84) (xy 20.32 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "969ffc0e-d2ff-4873-ae25-34fa303d38a4")
 	)
 	(wire
 		(pts
@@ -35762,6 +35878,16 @@
 	)
 	(wire
 		(pts
+			(xy 20.32 248.92) (xy 20.32 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c376320b-6950-42df-a2b9-bece54b4ff15")
+	)
+	(wire
+		(pts
 			(xy 260.35 473.71) (xy 260.35 476.25)
 		)
 		(stroke
@@ -36492,6 +36618,16 @@
 	)
 	(wire
 		(pts
+			(xy 27.94 243.84) (xy 27.94 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d464b2eb-bd41-4d1d-8f75-c7b4c99001e4")
+	)
+	(wire
+		(pts
 			(xy 511.81 308.61) (xy 514.35 308.61)
 		)
 		(stroke
@@ -36662,6 +36798,16 @@
 	)
 	(wire
 		(pts
+			(xy 20.32 241.3) (xy 20.32 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7a72890-681f-40de-9d27-8de7c74f80be")
+	)
+	(wire
+		(pts
 			(xy 561.34 44.45) (xy 561.34 46.99)
 		)
 		(stroke
@@ -36709,6 +36855,16 @@
 			(type default)
 		)
 		(uuid "d7ef6de8-ce64-4b2a-a1e5-031ebc5b2fc6")
+	)
+	(wire
+		(pts
+			(xy 27.94 248.92) (xy 27.94 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8101b88-ba18-4b6f-b328-66357a281d1a")
 	)
 	(wire
 		(pts
@@ -38262,6 +38418,16 @@
 	)
 	(wire
 		(pts
+			(xy 27.94 246.38) (xy 27.94 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f67bbceb-7067-4330-bad7-004ef8dc1cb9")
+	)
+	(wire
+		(pts
 			(xy 356.87 459.74) (xy 387.35 459.74)
 		)
 		(stroke
@@ -38619,6 +38785,16 @@
 			(type default)
 		)
 		(uuid "fe8a169c-6e0f-490e-8083-3cf3cc3d5e29")
+	)
+	(wire
+		(pts
+			(xy 20.32 246.38) (xy 20.32 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff7c1f9e-1b9b-4067-bbb5-c4a9526cdb11")
 	)
 	(wire
 		(pts
@@ -57271,6 +57447,240 @@
 	)
 	(symbol
 		(lib_id "Device:C")
+		(at 24.13 254 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2ddf6b90-d053-403d-bafd-4410805f59be")
+		(property "Reference" "C241"
+			(at 24.13 246.38 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10uF"
+			(at 24.13 248.92 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 20.32 254.9652 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15525"
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Number" "CL05A106MQ5NUNC"
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vend" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vendor" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Category" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Datasheet_Link" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Detail_Page" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Family" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Status" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 24.13 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "496810b4-41a2-4598-a0b5-1c7029387964")
+		)
+		(pin "2"
+			(uuid "25451c5a-ed25-4f29-8aec-89d38a626143")
+		)
+		(instances
+			(project "XG_Mobile_Dock_Retimer_GC33"
+				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
+					(reference "C241")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
 		(at 419.1 236.22 270)
 		(unit 1)
 		(body_style 1)
@@ -58969,6 +59379,240 @@
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
 					(reference "R36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 24.13 246.38 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "34c58219-81d2-4160-8e84-6504d29e97cb")
+		(property "Reference" "C238"
+			(at 24.13 238.76 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 24.13 241.3 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+			(at 20.32 247.3452 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C76937"
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Number" "GRM033R61C104KE84D"
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vend" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vendor" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Category" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Datasheet_Link" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Detail_Page" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Family" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Status" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 24.13 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba9c26d3-f325-41bd-b2e1-493af22925a7")
+		)
+		(pin "2"
+			(uuid "43fb5dae-7d08-4940-8cc7-f93b49b1e645")
+		)
+		(instances
+			(project "XG_Mobile_Dock_Retimer_GC33"
+				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
+					(reference "C238")
 					(unit 1)
 				)
 			)
@@ -63219,6 +63863,240 @@
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
 					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 24.13 243.84 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "495bfc9c-d4d3-4592-8c3c-98f764b09c92")
+		(property "Reference" "C237"
+			(at 24.13 236.22 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 24.13 238.76 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+			(at 20.32 244.8052 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C307385"
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Number" "CL03A105MO3NRNH"
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vend" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vendor" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Category" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Datasheet_Link" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Detail_Page" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Family" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Status" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 24.13 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5cbe4762-ae91-4da7-aa69-848173178361")
+		)
+		(pin "2"
+			(uuid "5177bf75-817f-4c16-9d79-7aab1d7de464")
+		)
+		(instances
+			(project "XG_Mobile_Dock_Retimer_GC33"
+				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
+					(reference "C237")
 					(unit 1)
 				)
 			)
@@ -67855,6 +68733,240 @@
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
 					(reference "C227")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 24.13 251.46 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5bda173a-1b91-4ee7-8a3a-0b1cff76b863")
+		(property "Reference" "C240"
+			(at 24.13 243.84 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10uF"
+			(at 24.13 246.38 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 20.32 252.4252 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15525"
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Number" "CL05A106MQ5NUNC"
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vend" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vendor" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Category" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Datasheet_Link" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Detail_Page" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Family" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Status" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 24.13 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b2d36828-bccd-4d52-ac13-4e7b874a1092")
+		)
+		(pin "2"
+			(uuid "53b879c6-9e4f-4bb2-b564-d6d87beb5034")
+		)
+		(instances
+			(project "XG_Mobile_Dock_Retimer_GC33"
+				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
+					(reference "C240")
 					(unit 1)
 				)
 			)
@@ -87378,6 +88490,240 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 24.13 248.92 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9da69919-d616-4772-aa4e-d50f31b85eef")
+		(property "Reference" "C239"
+			(at 24.13 241.3 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 24.13 243.84 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+			(at 20.32 249.8852 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C76937"
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Number" "GRM033R61C104KE84D"
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vend" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vendor" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Category" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Datasheet_Link" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Detail_Page" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Family" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Status" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 24.13 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "354d58f6-890d-434a-a6e2-eee14d39825b")
+		)
+		(pin "2"
+			(uuid "f3387e54-646b-4429-8c90-dceceadf3088")
+		)
+		(instances
+			(project "XG_Mobile_Dock_Retimer_GC33"
+				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
+					(reference "C239")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 81.28 238.76 0)
 		(unit 1)
@@ -93074,6 +94420,240 @@
 			(project "XG_Mobile_Dock_Retimer_GC33"
 				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
 					(reference "C84")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 24.13 241.3 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "acfc8909-3d97-4439-93c0-5d4aa8ddbdc1")
+		(property "Reference" "C236"
+			(at 24.13 233.68 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 24.13 236.22 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+			(at 20.32 242.2652 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C307385"
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part_Number" "CL03A105MO3NRNH"
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vend" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vendor" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Category" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Datasheet_Link" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK_Detail_Page" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Family" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Status" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Type" ""
+			(at 24.13 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1a264b0f-e677-4961-b8f4-1dcd4369071b")
+		)
+		(pin "2"
+			(uuid "ec9c970e-8dfc-471c-946a-0815180a7574")
+		)
+		(instances
+			(project "XG_Mobile_Dock_Retimer_GC33"
+				(path "/f97e6956-ab08-42cb-8fed-03fa58e87f0e"
+					(reference "C236")
 					(unit 1)
 				)
 			)
@@ -114509,7 +116089,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 20.32 241.3 0)
+		(at 20.32 254 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -114520,7 +116100,7 @@
 		(fields_autoplaced yes)
 		(uuid "eea80d62-06fe-400a-ac0b-58ff4bbc835e")
 		(property "Reference" "#PWR085"
-			(at 20.32 247.65 0)
+			(at 20.32 260.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -114531,7 +116111,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 20.32 246.38 0)
+			(at 20.32 259.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -114541,7 +116121,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 20.32 241.3 0)
+			(at 20.32 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -114552,7 +116132,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 20.32 241.3 0)
+			(at 20.32 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -114563,7 +116143,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 20.32 241.3 0)
+			(at 20.32 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
