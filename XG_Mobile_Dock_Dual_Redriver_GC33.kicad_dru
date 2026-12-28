@@ -1,0 +1,21 @@
+(version 1)
+
+# PCIe 85 ohm coplanar pairs, JLC06101H-3313 (6 layers, 1 mm)
+# from the JLCPCB impedance calculator: gap 4 mil, trace to copper 4 mil
+# no max width: pad stubs and thickened skew meanders are wider on purpose
+
+# L1 / L6 microstrip: 4.47 mil
+(rule "PCIe 85R outer layers"
+	(layer outer)
+	(condition "A.NetClass == 'PCIe Signal'")
+	(constraint track_width (min 0.113mm) (opt 0.1135mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.1016mm))
+)
+
+# L4 (In3.Cu) stripline: 5.17 mil
+(rule "PCIe 85R inner layers"
+	(layer inner)
+	(condition "A.NetClass == 'PCIe Signal'")
+	(constraint track_width (min 0.1308mm) (opt 0.1313mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.1016mm))
+)
