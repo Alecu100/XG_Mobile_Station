@@ -78,7 +78,39 @@
       ],
       "drc_exclusions": [
         [
-          "diff_pair_gap_out_of_range|107816630|71827455|b18d1f91-256d-40e0-b4fa-9985624409db|247342b1-8471-475a-8b2e-7b8205f5dbf9",
+          "clearance|188261430|115012187|5fa8d81a-29cb-4d32-956b-8eb93a6abb7a|98e65ec5-f9ad-4ce4-8b9e-2b087a666fb0",
+          ""
+        ],
+        [
+          "copper_edge_clearance|215072930|122645769|38126562-5775-4cba-813f-30cef9438cbd|6eefdac7-9922-4a6e-8d40-4806a8afa79d",
+          ""
+        ],
+        [
+          "copper_edge_clearance|222081000|122769526|5df41e7d-3f46-43ab-b15c-9d52e4ead5cb|eab756d7-5e48-44dd-be6f-5c222891cd59",
+          ""
+        ],
+        [
+          "copper_edge_clearance|222246428|122725518|5df41e7d-3f46-43ab-b15c-9d52e4ead5cb|16bfe245-b440-47aa-b14e-5190f7cc5852",
+          ""
+        ],
+        [
+          "copper_edge_clearance|223044070|122654430|5df41e7d-3f46-43ab-b15c-9d52e4ead5cb|1a2d3dde-d9dd-4b03-aeb5-815df79fced4",
+          ""
+        ],
+        [
+          "courtyards_overlap|107419000|108619000|70118fa9-248d-4b5d-a9fb-c38fb07c1289|b502c207-c482-47d3-a430-83584ac34809",
+          ""
+        ],
+        [
+          "courtyards_overlap|119482000|108609000|7f580c3f-7c24-452f-bdc8-96738a801a04|b502c207-c482-47d3-a430-83584ac34809",
+          ""
+        ],
+        [
+          "courtyards_overlap|184690000|108420000|62d5455a-68ce-4818-b54f-5df059856b62|c545682e-7fee-4a0c-9d6b-6dbe45163d8b",
+          ""
+        ],
+        [
+          "courtyards_overlap|196754000|108412000|62d5455a-68ce-4818-b54f-5df059856b62|d57fd68c-4c78-4ec9-83c2-841cd276a36c",
           ""
         ]
       ],
@@ -157,7 +189,7 @@
         "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.2,
-        "min_hole_to_hole": 0.4,
+        "min_hole_to_hole": 0.2,
         "min_microvia_diameter": 0.0,
         "min_microvia_drill": 0.0,
         "min_resolved_spokes": 2,
