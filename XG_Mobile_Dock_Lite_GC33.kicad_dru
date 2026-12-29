@@ -1,0 +1,36 @@
+(version 1)
+
+# PCIe 85 ohm coplanar pairs, JLC06101H-3313 (6 layers, 1 mm)
+# from the JLCPCB impedance calculator: gap 0.1016, trace to copper 0.1016
+# no max width: pad stubs and thickened skew meanders are wider on purpose
+
+# L1 / L6: 0.1135 mm
+(rule "PCIe 85R outer layers"
+	(layer outer)
+	(condition "A.NetClass == 'PCIe Signal'")
+	(constraint track_width (min 0.113mm) (opt 0.1135mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.1016mm))
+)
+
+# L4 (In3.Cu): 0.1313 mm
+(rule "PCIe 85R inner layers"
+	(layer inner)
+	(condition "A.NetClass == 'PCIe Signal'")
+	(constraint track_width (min 0.1308mm) (opt 0.1313mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.1016mm))
+)
+
+# clock pair, 100 ohm: same widths, 0.25 mm between the traces
+(rule "PCIe clock outer layers"
+	(layer outer)
+	(condition "A.NetClass == 'PCIE Clock'")
+	(constraint track_width (min 0.113mm) (opt 0.1135mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.25mm))
+)
+
+(rule "PCIe clock inner layers"
+	(layer inner)
+	(condition "A.NetClass == 'PCIE Clock'")
+	(constraint track_width (min 0.1308mm) (opt 0.1313mm))
+	(constraint diff_pair_gap (min 0.1mm) (opt 0.25mm))
+)
