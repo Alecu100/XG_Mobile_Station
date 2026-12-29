@@ -78,6 +78,14 @@
       ],
       "drc_exclusions": [
         [
+          "clearance|115814000|105110000|4f000415-ce24-40f4-98d1-d3964147e4d8|f8ea5590-d5d8-479e-83e4-c6c3b684604a",
+          ""
+        ],
+        [
+          "clearance|117414000|105110000|cb84efcc-982d-4da2-b641-478e2afb26da|fbab3831-2b92-4322-b466-8e6e2a661a16",
+          ""
+        ],
+        [
           "clearance|188261430|115012187|5fa8d81a-29cb-4d32-956b-8eb93a6abb7a|98e65ec5-f9ad-4ce4-8b9e-2b087a666fb0",
           ""
         ],
