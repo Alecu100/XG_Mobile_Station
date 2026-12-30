@@ -1,0 +1,14 @@
+(version 1)
+
+# USB pairs were calculated (90 ohm, JLC 3313, 0.1118 mm trace, 0.1016 mm gap) with the copper pour 0.3 mm away.
+# This keeps every pour at that distance from the pairs when the zones are refilled.
+(rule "Pour distance to USB pairs"
+	(condition "A.NetClass == 'USB_90R' && B.Type == 'Zone'")
+	(constraint clearance (min 0.3mm))
+)
+
+(rule "USB 90R pairs"
+	(layer outer)
+	(condition "A.NetClass == 'USB_90R'")
+	(constraint track_width (min 0.1mm) (opt 0.1118mm))
+)
