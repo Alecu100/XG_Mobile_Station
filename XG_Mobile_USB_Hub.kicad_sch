@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
   (uuid "af461753-d65f-5f37-931d-eaa9a181614a")
   (paper "A3")
-  (title_block (title "XG Mobile USB Hub") (rev "DRAFT L") (comment 1 "XG Mobile USB Hub") (comment 2 "Engineering draft - not released for manufacture"))
+  (title_block (title "XG Mobile USB Hub") (rev "DRAFT M") (comment 1 "XG Mobile USB Hub") (comment 2 "Engineering draft - not released for manufacture"))
   (lib_symbols
 
   )
