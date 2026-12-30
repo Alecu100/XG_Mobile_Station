@@ -371,51 +371,51 @@
       },
       {
         "netclass": "Power",
-        "pattern": "GPU*_12V"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "GPU_PAIR"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "EPS_12V"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "EPS_FUSED"
-      },
-      {
-        "netclass": "Power",
         "pattern": "PD_RAW"
       },
       {
         "netclass": "Power",
-        "pattern": "PD_SW?"
+        "pattern": "*GPU*_12V"
       },
       {
         "netclass": "Power",
-        "pattern": "PD_L_IN"
+        "pattern": "*GPU_PAIR"
       },
       {
         "netclass": "Power",
-        "pattern": "5V_SW"
+        "pattern": "*EPS_12V"
       },
       {
         "netclass": "Power",
-        "pattern": "3V3_SW"
+        "pattern": "*EPS_FUSED"
       },
       {
         "netclass": "Power",
-        "pattern": "CORE_SW"
+        "pattern": "*PD_SW?"
       },
       {
         "netclass": "Power",
-        "pattern": "UP_FET_SOURCE"
+        "pattern": "*PD_L_IN"
       },
       {
         "netclass": "Power",
-        "pattern": "UP_ISENSE"
+        "pattern": "*5V_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*3V3_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*CORE_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*UP_FET_SOURCE"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*UP_ISENSE"
       }
     ]
   },
