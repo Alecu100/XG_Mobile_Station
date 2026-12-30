@@ -34232,6 +34232,42 @@
 		(layer "F.CrtYd")
 		(uuid "3a3b00bc-a027-48b7-82de-482171bbb5c8")
 	)
+	(gr_text "ALWAYS ON"
+		(at 65.285 64.77 0)
+		(layer "F.SilkS")
+		(uuid "12589209-68d1-4dca-847d-a085becf0ccc")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "MCU "
+		(at 65.385 67.67 0)
+		(layer "F.SilkS")
+		(uuid "d7b3d0df-888c-4834-96ca-d2d8563aaf8d")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "PSU POWER"
+		(at 54.545 68.6 90)
+		(layer "F.SilkS")
+		(uuid "8cf95584-b7a9-4a17-89e5-63fd82815af4")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
 	(gr_text "MCU Reset"
 		(at 181 66.6 0)
 		(layer "F.SilkS")
@@ -34472,7 +34508,7 @@
 			(justify right bottom)
 		)
 	)
-	(gr_text "XG Mobile Dock Lite v0.6"
+	(gr_text "XG Mobile Dock Lite GC33 v0.8"
 		(at 75.621496 55.121496 0)
 		(layer "F.SilkS")
 		(uuid "ae51a234-dc01-4609-871b-8aaa0035de15")
@@ -35146,7 +35182,7 @@
 		(uuid "09741534-9bf3-48d6-8e41-520f64447b7b")
 	)
 	(via
-		(at 110.773784 80.479397)
+		(at 110.75 80.49)
 		(size 0.3)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -37701,14 +37737,6 @@
 		(uuid "44c5bf76-29fd-4569-952b-e755d070ab50")
 	)
 	(via
-		(at 108.768164 78.498951)
-		(size 0.3)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "44f0337f-78a0-485c-881d-f46c010769bb")
-	)
-	(via
 		(at 102.4 55.2)
 		(size 0.3)
 		(drill 0.2)
@@ -39333,7 +39361,7 @@
 		(uuid "6bdb0001-4368-4d3e-bd21-9e48a65b4d3e")
 	)
 	(via
-		(at 107.310526 79.154859)
+		(at 107.275 79.125)
 		(size 0.3)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -39437,7 +39465,7 @@
 		(uuid "6ef98b10-93fb-47bd-b127-77e5e3e95e05")
 	)
 	(via
-		(at 107.91157 79.755897)
+		(at 107.63 79.48)
 		(size 0.3)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -39851,7 +39879,7 @@
 		(uuid "77bcf920-a069-4084-93b7-d9b773a1ab2c")
 	)
 	(via
-		(at 110.172743 79.878356)
+		(at 109.975 79.77)
 		(size 0.3)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -39988,14 +40016,6 @@
 		(filling no)
 		(net "GND")
 		(uuid "7abb8c0d-9983-410c-82aa-10af1ef1d3f6")
-	)
-	(via
-		(at 107.840876 79.221683)
-		(size 0.3)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "7b981696-9ada-44a0-b612-da4b582582c3")
 	)
 	(via
 		(at 124.569528 72.661259)
@@ -42879,7 +42899,7 @@
 		(uuid "bf7b3b13-22ce-4ef8-ad96-3804fe1c39c1")
 	)
 	(via
-		(at 109.607137 79.247122)
+		(at 109.57 79.3)
 		(size 0.3)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -43161,7 +43181,7 @@
 		(uuid "c6b3939f-3aaf-44a7-87dd-a9e5a01389ee")
 	)
 	(via
-		(at 107.961667 77.78088)
+		(at 107.725 77.555)
 		(size 0.3)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -50442,12 +50462,44 @@
 		(uuid "02ca090c-8e06-4cfa-839a-3ca6da0517d0")
 	)
 	(via
+		(at 127.54 55.095)
+		(size 0.3)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "/WAKE#")
+		(uuid "09418f88-2389-4c2c-ac89-362e07afe747")
+	)
+	(via
 		(at 203.2 57.2)
 		(size 0.3)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
 		(net "/WAKE#")
 		(uuid "47b6c277-f0bc-4a95-90c3-dc07ec226909")
+	)
+	(via
+		(at 125.735 55.13)
+		(size 0.3)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "/WAKE#")
+		(uuid "832ee52b-2e5d-4f3b-9b33-7a78e4e53bd4")
+	)
+	(via
+		(at 122.065 55.08)
+		(size 0.3)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "/WAKE#")
+		(uuid "b4141b29-ae75-4339-89f0-d80197232184")
+	)
+	(via
+		(at 123.67 55.06)
+		(size 0.3)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "/WAKE#")
+		(uuid "bcd2a635-d9af-4371-af85-03feb370c830")
 	)
 	(segment
 		(start 181.3 55.2)
