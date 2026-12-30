@@ -76,7 +76,40 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "copper_edge_clearance|207072930|94645769|6395d8c5-ab1a-407f-aa39-92fb0eb8d6f4|837afbf4-144c-49e1-845a-2fa5b3242e3f",
+          ""
+        ],
+        [
+          "copper_edge_clearance|214081000|94769526|047a8b5a-5cc7-45cb-b963-cee24ab6532c|1b54a0a9-8fdf-4c95-a3e7-e3fb773dc92c",
+          ""
+        ],
+        [
+          "copper_edge_clearance|215044070|94654430|047a8b5a-5cc7-45cb-b963-cee24ab6532c|c5242096-fd87-47cf-9699-f1dedd84ea86",
+          ""
+        ],
+        [
+          "courtyards_overlap|107419000|80619000|32c243c3-7748-4a5f-a507-c566b9be2013|977b290a-d9be-4b37-bced-6c165a42c70c",
+          ""
+        ],
+        [
+          "courtyards_overlap|119482000|80609000|977b290a-d9be-4b37-bced-6c165a42c70c|d63215fb-c750-4330-94cc-6452dfab8dd7",
+          ""
+        ],
+        [
+          "courtyards_overlap|180690000|80420000|3776bc43-d339-4ed5-ab43-d9f20350c8ad|9c08300f-c79f-45f4-9fd1-1471d4ef8d63",
+          ""
+        ],
+        [
+          "courtyards_overlap|192754000|80412000|156fc970-e26e-4a59-a497-4b309e8583f2|9c08300f-c79f-45f4-9fd1-1471d4ef8d63",
+          ""
+        ],
+        [
+          "hole_clearance|162736660|60127496|8f6777f0-027f-4803-8a70-9b9acbda28a7|fb9d3126-2750-4685-8e21-4f629d8b1b54",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
