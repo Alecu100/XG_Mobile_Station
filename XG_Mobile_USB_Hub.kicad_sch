@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
   (uuid "af461753-d65f-5f37-931d-eaa9a181614a")
   (paper "A3")
-  (title_block (title "XG Mobile USB Hub") (rev "DRAFT M") (comment 1 "XG Mobile USB Hub") (comment 2 "Engineering draft - not released for manufacture"))
+  (title_block (title "XG Mobile USB Hub") (rev "DRAFT N") (comment 1 "XG Mobile USB Hub") (comment 2 "Engineering draft - not released for manufacture"))
   (lib_symbols
 
   )
@@ -278,6 +278,6 @@
   (pin "P6_DM" bidirectional (at 345.44 175.26 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "32b1516c-7b2d-5ec2-b48f-3df3cfe5125d"))
   (pin "P6_CTL" bidirectional (at 345.44 177.8 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9102b5a8-4cda-5ac1-a278-b605bfc41d99"))
   (instances (project "XG_Mobile_USB_Hub" (path "/af461753-d65f-5f37-931d-eaa9a181614a" (page "10")))))
-(text "Upstream: USB-C, 10 Gb/s, USB-PD source up to 20 V / 5 A. Downstream: 2x USB-C and 3x USB-A SuperSpeed, 1x USB-A 2.0.\nPower: two GPU 8-pin connectors OR one EPS 8-pin. Never both.\nRails shared between the sheets by power symbols: VIN12, V5, V3V3, VCORE, PD_RAW, GND." (at 30.48 243.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "72937ea8-1173-5ee5-a0d2-a9cb8a0365f5"))
+(text "Upstream: USB-C, 10 Gb/s, USB-PD source up to 20 V / 5 A. Downstream: 2x USB-C and 3x USB-A SuperSpeed, 1x USB-A 2.0.\nPower: two GPU 8-pin connectors OR one EPS 8-pin. Never both.\nRails shared between the sheets by power symbols: +12V, +5V, +3V3, +1V15, PD_RAW, GND." (at 30.48 243.84 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "72937ea8-1173-5ee5-a0d2-a9cb8a0365f5"))
 (sheet_instances (path "/" (page "1")))
 )
