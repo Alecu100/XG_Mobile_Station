@@ -28803,6 +28803,17 @@
 			(uuid "d62acda6-1e3d-46e3-a3e8-5ccaac63ec9a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/676430910.step"
+			(offset
+				(xyz -3.8 3.3 -2)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
