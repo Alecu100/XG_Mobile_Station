@@ -5638,6 +5638,17 @@
 			(uuid "b9201b9e-26c7-462f-88fe-5accdbc66bec")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/ETQP4M2R2KVK.step"
+			(offset
+				(xyz -7.2 4.5 -1.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
@@ -15475,6 +15486,17 @@
 			(uuid "7afe0917-5314-4ca7-95fa-c1aa0551b313")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/0456025.ER.step"
+			(offset
+				(xyz -7.3 4.65 -1.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Inductor_SMD:L_Coilcraft_XAL7070-XXX"
 		(layer "F.Cu")
@@ -15957,6 +15979,17 @@
 			(uuid "8783f385-3e23-4777-9abe-3a96053bf891")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/0451012.MRL.step"
+			(offset
+				(xyz -7.2 4.65 -1.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Daughterboard:TI_RHA0040P_VQFN-40-1EP_6x6mm_P0.5mm_EP3.3x3.3mm"
 		(layer "F.Cu")
@@ -33319,6 +33352,17 @@
 			(uuid "72792258-794d-427f-9c80-15e9dea25e54")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/0451012.MRL.step"
+			(offset
+				(xyz -7.2 4.65 -1.8)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Connector_USB:USB_C_Receptacle_Molex_105450-0101"
 		(layer "F.Cu")
