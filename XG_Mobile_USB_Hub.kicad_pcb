@@ -4953,6 +4953,17 @@
 			(uuid "fb8e8606-2ad0-4775-abfa-45efb6520131")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/TPS56A37RPAR.step"
+			(offset
+				(xyz 8.4 2.8 -1.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 90)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:CP_Elec_10x12.6"
 		(layer "F.Cu")
