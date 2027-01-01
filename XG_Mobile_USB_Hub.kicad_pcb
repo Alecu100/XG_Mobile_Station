@@ -21593,7 +21593,7 @@
 			)
 		)
 		(property "Value" "CSD17577Q3A"
-			(at 0 2.9 270)
+			(at 0 2.9 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7c4f0613-3f6c-4577-a40f-7426a30adbfe")
@@ -21605,7 +21605,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e34d25e3-b39f-471b-8d7f-7cd52305effb")
@@ -21616,7 +21616,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b01cd212-7a3e-4646-9e57-72099ced025c")
@@ -21869,6 +21869,17 @@
 			(uuid "dc7ed80c-7a0d-4212-aee2-4f21f8a4eba1")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/CSD17577Q3A.step"
+			(offset
+				(xyz 4.8 7.25 -1.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 90)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
