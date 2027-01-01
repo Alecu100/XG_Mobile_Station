@@ -36561,6 +36561,17 @@
 			(uuid "f4a61888-7c25-4ec2-b895-76bd6212f7ff")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/BVS-A-R003-1.0.step"
+			(offset
+				(xyz -7.3 4.65 -1.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
