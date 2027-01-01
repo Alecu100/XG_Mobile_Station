@@ -15970,7 +15970,7 @@
 		(descr "TI VQFN-40 RHA0040P, drawing 4226761, LM51772. https://www.ti.com/lit/ds/symlink/lm51772.pdf")
 		(tags "LM51772")
 		(property "Reference" "U101"
-			(at 0 4.102549 270)
+			(at 0 4.102549 90)
 			(layer "F.SilkS")
 			(uuid "7cc608aa-50c7-45d7-9e1a-1bf09c898957")
 			(effects
@@ -15981,7 +15981,7 @@
 			)
 		)
 		(property "Value" "LM51772RHAR"
-			(at 0 4.45 270)
+			(at 0 4.45 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c4a89734-8bd6-47ca-8d27-b39c17daaae0")
@@ -15993,7 +15993,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "54603c1a-57bb-4a13-bfe6-761ccf3ae775")
@@ -16004,7 +16004,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0a3fc848-89b9-40d0-8fea-190399251b9b")
@@ -16820,6 +16820,17 @@
 			(uuid "38fb2a90-936e-4993-b8eb-4551fbcb5a33")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/Models/LM51772RHAR.step"
+			(offset
+				(xyz -2.8 8.5 -1.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:CP_Elec_6.3x5.9"
 		(layer "F.Cu")
